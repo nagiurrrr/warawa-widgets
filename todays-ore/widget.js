@@ -1,6 +1,6 @@
 // 今日の鉱石: 毎日ひとつ、名前・産地・硬度・色・ひとことと写真を標本ラベルのように。わらわの印つき。
 const M = Modifier, P = ColorProvider, { Normal, Medium, SemiBold, Bold } = FontWeight;
-const K = { ground: P(Color(0xB83A2D63), Color(0xB81E1736)), ink: P("#FFFFFF", "#FFFFFF"), soft: P("#ECE7F8", "#DDD6EE"), muted: P("#DCD4EE", "#C8BFE0"), box: P("#4B3D7C", "#3C3170"), line: P("#9A8FC4", "#7A6FA6"),
+const K = { ground: P(Color(0x733A2D63), Color(0x731E1736)), ink: P("#FFFFFF", "#FFFFFF"), soft: P("#ECE7F8", "#DDD6EE"), muted: P("#DCD4EE", "#C8BFE0"), box: P("#4B3D7C", "#3C3170"), line: P("#9A8FC4", "#7A6FA6"),
   accent: P("#F4B860", "#F4B860"), onAccent: P("#2A1F45", "#1E1736"), track: P("#5E5092", "#3E3468") };
 const ICON = "https://raw.githubusercontent.com/nagiurrrr/warawa-widgets/main/icon.png";
 const API = lang => "https://" + lang + ".wikipedia.org/w/api.php?action=query&prop=pageimages&pithumbsize=330&format=json&formatversion=2&redirects=1&titles=";
