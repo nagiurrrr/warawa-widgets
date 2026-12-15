@@ -1,7 +1,8 @@
 // 今日の鉱石: 毎日ひとつ、名前・産地・硬度・色・ひとことと写真を標本ラベルのように。わらわの印つき。
 const M = Modifier, P = ColorProvider, { Normal, Medium, SemiBold, Bold } = FontWeight;
-const K = { ground: P(Color(0x733A2D63), Color(0x731E1736)), ink: P("#FFFFFF", "#FFFFFF"), soft: P("#ECE7F8", "#DDD6EE"), muted: P("#DCD4EE", "#C8BFE0"), box: P("#4B3D7C", "#3C3170"), line: P("#9A8FC4", "#7A6FA6"),
-  accent: P("#F4B860", "#F4B860"), onAccent: P("#2A1F45", "#1E1736"), track: P("#5E5092", "#3E3468") };
+// Walnut and amber, to sit with the wooden shelf and warm wall of the person's wallpaper.
+const K = { ground: P("#4A3628", "#2E2118"), ink: P("#FFFFFF", "#FFFFFF"), soft: P("#EBDCC8", "#DCCBB5"), muted: P("#DDCBB4", "#C9B69E"), box: P("#614835", "#46342A"), line: P("#A88C72", "#8A7058"),
+  accent: P("#F2B35E", "#F2B35E"), onAccent: P("#2E2118", "#2E2118"), track: P("#735842", "#54402F") };
 const ICON = "https://raw.githubusercontent.com/nagiurrrr/warawa-widgets/main/icon.png";
 const API = lang => "https://" + lang + ".wikipedia.org/w/api.php?action=query&prop=pageimages&pithumbsize=330&format=json&formatversion=2&redirects=1&titles=";
 // English article names: the English pages carry a photo far more often. Same order as ORES.
@@ -132,7 +133,7 @@ widget = {
       const lw = (W - 2 * E - 12) / 2;
       const panel = Box(M.weight(1).fillMaxHeight().clip(RoundedCornerShape(16)).background(K.box).clickable(openUrl(pageOf(name))).semantics({ contentDescription: name + "の写真、" + note }), { contentAlignment: Alignment.BottomStart },
         url ? Image(url, M.fillMaxSize(), { contentScale: ContentScale.Crop }) : Box(M.fillMaxSize().padding({ top: 10 }), { contentAlignment: Alignment.TopCenter }, gem(color, 36)),
-        Box(M.fillMaxWidth().background(Color(0xB0140F28)).padding({ horizontal: 12, vertical: 8 }), say(note, 13, Normal, Color.White, M, { maxLines: 3 })));
+        Box(M.fillMaxWidth().background(Color(0xB0241910)).padding({ horizontal: 12, vertical: 8 }), say(note, 13, Normal, Color.White, M, { maxLines: 3 })));
       return root(Row(M.fillMaxSize(), { horizontalArrangement: Arrangement.spacedBy(12) },
         Column(M.weight(1).fillMaxHeight(), Row(M.fillMaxWidth(), { ...middle, horizontalArrangement: Arrangement.spacedBy(8) }, fox(32), lab(lw - 84), shuffle(36)), Spacer(M.height(6)),
           heroLine(lw), Spacer(M.weight(1)), H >= 190 * fs ? [say(origin, origin.length * 15 * fs <= lw * 0.95 ? 15 : 13, Normal, K.soft, M, { maxLines: 2 }), Spacer(M.height(4)),
