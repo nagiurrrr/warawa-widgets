@@ -1,0 +1,1248 @@
+{
+ "quartz.jpg": {
+  "ore": "Quartz",
+  "article": "https://en.wikipedia.org/wiki/Quartz",
+  "source": "https://commons.wikimedia.org/wiki/File:Quartz_Br%C3%A9sil.jpg",
+  "artist": "Didier Descouens",
+  "license": "CC BY-SA 4.0"
+ },
+ "amethyst.jpg": {
+  "ore": "Amethyst",
+  "article": "https://en.wikipedia.org/wiki/Amethyst",
+  "source": "https://commons.wikimedia.org/wiki/File:Amatista_Laye_2.jpg",
+  "artist": "Gonzalo Devia",
+  "license": "CC BY-SA 4.0"
+ },
+ "pyrite.jpg": {
+  "ore": "Pyrite",
+  "article": "https://en.wikipedia.org/wiki/Pyrite",
+  "source": "https://commons.wikimedia.org/wiki/File:Pyrite_-_Huanzala_mine,_Huallanca,_Bolognesi,_Ancash,_Peru.jpg",
+  "artist": "Ivar Leidus",
+  "license": "CC BY-SA 4.0"
+ },
+ "fluorite.jpg": {
+  "ore": "Fluorite",
+  "article": "https://en.wikipedia.org/wiki/Fluorite",
+  "source": "https://commons.wikimedia.org/wiki/File:3192M-fluorite1.jpg",
+  "artist": "CarlesMillan",
+  "license": "CC BY-SA 3.0"
+ },
+ "calcite.png": {
+  "ore": "Calcite",
+  "article": "https://en.wikipedia.org/wiki/Calcite",
+  "source": "https://commons.wikimedia.org/wiki/File:Calcite_Variation.png",
+  "artist": "PaleoNeolitic (montage creator)",
+  "license": "CC BY 4.0"
+ },
+ "malachite.jpg": {
+  "ore": "Malachite",
+  "article": "https://en.wikipedia.org/wiki/Malachite",
+  "source": "https://commons.wikimedia.org/wiki/File:Malachite,_Zaire.jpg",
+  "artist": "JJ Harrison (https://www.jjharrison.com.au/)",
+  "license": "CC BY-SA 3.0"
+ },
+ "lapis-lazuli.jpg": {
+  "ore": "Lapis Lazuli",
+  "article": "https://en.wikipedia.org/wiki/Lapis_lazuli",
+  "source": "https://commons.wikimedia.org/wiki/File:Lapis-lazuli_hg.jpg",
+  "artist": "Hannes Grobe",
+  "license": "CC BY-SA 2.5"
+ },
+ "cinnabar.jpg": {
+  "ore": "Cinnabar",
+  "article": "https://en.wikipedia.org/wiki/Cinnabar",
+  "source": "https://commons.wikimedia.org/wiki/File:Cinnabarit_01.jpg",
+  "artist": "H. Zell",
+  "license": "CC BY-SA 3.0"
+ },
+ "rhodochrosite.jpg": {
+  "ore": "Rhodochrosite",
+  "article": "https://en.wikipedia.org/wiki/Rhodochrosite",
+  "source": "https://commons.wikimedia.org/wiki/File:Rhodochrosite_on_Matrix_-_Peru.jpg",
+  "artist": "JJ Harrison (https://www.jjharrison.com.au/)",
+  "license": "CC BY-SA 4.0"
+ },
+ "celestine.jpg": {
+  "ore": "Celestine",
+  "article": "https://en.wikipedia.org/wiki/Celestine_(mineral)",
+  "source": "https://commons.wikimedia.org/wiki/File:Celestine_-_Sakoany_deposit,_Katsepy,_Mitsinjo,_Boeny,_Madagascar.jpg",
+  "artist": "Ivar Leidus",
+  "license": "CC BY-SA 4.0"
+ },
+ "obsidian.jpg": {
+  "ore": "Obsidian",
+  "article": "https://en.wikipedia.org/wiki/Obsidian",
+  "source": "https://commons.wikimedia.org/wiki/File:Lipari-Obsidienne_(5).jpg",
+  "artist": "Ji-Elle It feels nice and warm It feels like a love storm",
+  "license": "CC BY-SA 3.0"
+ },
+ "jadeite.jpg": {
+  "ore": "Jadeite",
+  "article": "https://en.wikipedia.org/wiki/Jadeite",
+  "source": "https://commons.wikimedia.org/wiki/File:Jadeite_(GeoDIL_number_-_1607).jpg",
+  "artist": "Shannon Heinle",
+  "license": "CC0"
+ },
+ "garnet.jpg": {
+  "ore": "Garnet",
+  "article": "https://en.wikipedia.org/wiki/Garnet",
+  "source": "https://commons.wikimedia.org/wiki/File:Garnet_Andradite20.jpg",
+  "artist": "Moha112100",
+  "license": "CC BY-SA 3.0"
+ },
+ "topaz.jpg": {
+  "ore": "Topaz",
+  "article": "https://en.wikipedia.org/wiki/Topaz",
+  "source": "https://commons.wikimedia.org/wiki/File:Topaze,_quartz_fum%C3%A9_1.jpg",
+  "artist": "Parent Géry",
+  "license": "CC BY-SA 3.0"
+ },
+ "corundum.jpg": {
+  "ore": "Corundum",
+  "article": "https://en.wikipedia.org/wiki/Corundum",
+  "source": "https://commons.wikimedia.org/wiki/File:Several_corundum_crystals.jpg",
+  "artist": "Ra'ike (see also Ra'ike on de.wikipedia",
+  "license": "CC BY-SA 3.0"
+ },
+ "diamond.jpg": {
+  "ore": "Diamond",
+  "article": "https://en.wikipedia.org/wiki/Diamond",
+  "source": "https://commons.wikimedia.org/wiki/File:Diamant_gisements.jpg",
+  "artist": "Aurelienreys",
+  "license": "CC BY-SA 3.0"
+ },
+ "azurite.jpg": {
+  "ore": "Azurite",
+  "article": "https://en.wikipedia.org/wiki/Azurite",
+  "source": "https://commons.wikimedia.org/wiki/File:Azurite_-_New_Nevada_Lode,_La_Sal,_Utah,_USA.jpg",
+  "artist": "Ivar Leidus",
+  "license": "CC BY-SA 4.0"
+ },
+ "hematite.jpg": {
+  "ore": "Hematite",
+  "article": "https://en.wikipedia.org/wiki/Hematite",
+  "source": "https://commons.wikimedia.org/wiki/File:WLA_hmns_Hematite.jpg",
+  "artist": "Wikipedia Loves Art participant \"Assignment_Houston_One\"",
+  "license": "CC BY-SA 2.5"
+ },
+ "magnetite.jpg": {
+  "ore": "Magnetite",
+  "article": "https://en.wikipedia.org/wiki/Magnetite",
+  "source": "https://commons.wikimedia.org/wiki/File:Magnetite-118736.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "stibnite.jpg": {
+  "ore": "Stibnite",
+  "article": "https://en.wikipedia.org/wiki/Stibnite",
+  "source": "https://commons.wikimedia.org/wiki/File:Antimonit_02.jpg",
+  "artist": "H. Zell",
+  "license": "CC BY-SA 3.0"
+ },
+ "gold.jpg": {
+  "ore": "Gold",
+  "article": "https://en.wikipedia.org/wiki/Gold",
+  "source": "https://commons.wikimedia.org/wiki/File:Gold-crystals.jpg",
+  "artist": "Alchemist-hp (talk) www.pse-mendelejew.de",
+  "license": "CC BY-SA 3.0 de"
+ },
+ "native-copper.jpg": {
+  "ore": "Copper",
+  "article": "https://en.wikipedia.org/wiki/Native_copper",
+  "source": "https://commons.wikimedia.org/wiki/File:Copper-21991.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "galena.jpg": {
+  "ore": "Galena",
+  "article": "https://en.wikipedia.org/wiki/Galena",
+  "source": "https://commons.wikimedia.org/wiki/File:Galena_-_Huallanca,_Bologesi,_Ancash,_Peru.jpg",
+  "artist": "Ivar Leidus",
+  "license": "CC BY-SA 4.0"
+ },
+ "amazonite.jpg": {
+  "ore": "Amazonite",
+  "article": "https://en.wikipedia.org/wiki/Amazonite",
+  "source": "https://commons.wikimedia.org/wiki/File:Amazonita1.jpeg",
+  "artist": "不明",
+  "license": "CC BY-SA 2.0 br"
+ },
+ "moonstone.jpg": {
+  "ore": "Moonstone",
+  "article": "https://en.wikipedia.org/wiki/Moonstone_(gemstone)",
+  "source": "https://commons.wikimedia.org/wiki/File:AdulaireSuisse2.jpg",
+  "artist": "Didier Descouens",
+  "license": "CC BY-SA 3.0"
+ },
+ "cordierite.jpg": {
+  "ore": "Cordierite",
+  "article": "https://en.wikipedia.org/wiki/Cordierite",
+  "source": "https://commons.wikimedia.org/wiki/File:Cordierite-den07-06aa.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "tourmaline.jpg": {
+  "ore": "Tourmaline",
+  "article": "https://en.wikipedia.org/wiki/Tourmaline",
+  "source": "https://commons.wikimedia.org/wiki/File:Tourmaline-121240.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "emerald.jpg": {
+  "ore": "Emerald",
+  "article": "https://en.wikipedia.org/wiki/Emerald",
+  "source": "https://commons.wikimedia.org/wiki/File:B%C3%A9ryl_var._%C3%A9meraude_sur_gangue_(Muzo_Mine_Boyaca_-_Colombie)_2.jpg",
+  "artist": "Géry PARENT",
+  "license": "CC0"
+ },
+ "peridot.jpg": {
+  "ore": "Peridot",
+  "article": "https://en.wikipedia.org/wiki/Peridot",
+  "source": "https://commons.wikimedia.org/wiki/File:Forsterite-Olivine-tmu14a.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "halite.jpg": {
+  "ore": "Halite",
+  "article": "https://en.wikipedia.org/wiki/Halite",
+  "source": "https://commons.wikimedia.org/wiki/File:Halit_(NaCl)_-_Kopalnia_soli_Wieliczka,_Polska.jpg",
+  "artist": "Lech Darski",
+  "license": "CC BY-SA 4.0"
+ },
+ "opal.jpg": {
+  "ore": "Opal",
+  "article": "https://en.wikipedia.org/wiki/Opal",
+  "source": "https://commons.wikimedia.org/wiki/File:Opal-53714.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "aragonite.jpg": {
+  "ore": "Aragonite",
+  "article": "https://en.wikipedia.org/wiki/Aragonite",
+  "source": "https://commons.wikimedia.org/wiki/File:Aragonite_crystal_-_Los_Molinillos,_Ceunca,_Spain_-_4x3.6x3.5cm_100g.jpg",
+  "artist": "JJ Harrison (https://www.jjharrison.com.au/)",
+  "license": "CC BY-SA 4.0"
+ },
+ "rose-quartz.jpg": {
+  "ore": "Rose Quartz",
+  "article": "https://en.wikipedia.org/wiki/Rose_quartz",
+  "source": "https://commons.wikimedia.org/wiki/File:Rose_quartz_12.jpg",
+  "artist": "James St. John",
+  "license": "CC BY 2.0"
+ },
+ "citrine.jpg": {
+  "ore": "Citrine",
+  "article": "https://en.wikipedia.org/wiki/Citrine",
+  "source": "https://commons.wikimedia.org/wiki/File:Citrine_taillee.jpg",
+  "artist": "Didier Descouens",
+  "license": "CC BY-SA 4.0"
+ },
+ "smoky-quartz.png": {
+  "ore": "Smoky Quartz",
+  "article": "https://en.wikipedia.org/wiki/Smoky_quartz",
+  "source": "https://commons.wikimedia.org/wiki/File:Smoky-quartz-TUCQTZ09-03-arkenstone-irocks.png",
+  "artist": "Rob Lavinsky",
+  "license": "CC BY 3.0"
+ },
+ "agate.jpg": {
+  "ore": "Agate",
+  "article": "https://en.wikipedia.org/wiki/Agate",
+  "source": "https://commons.wikimedia.org/wiki/File:Malawi_Agate_(Malawi,_southeastern_Africa)_(32734668126).jpg",
+  "artist": "James St. John",
+  "license": "CC BY 2.0"
+ },
+ "carnelian.jpg": {
+  "ore": "Carnelian",
+  "article": "https://en.wikipedia.org/wiki/Carnelian",
+  "source": "https://commons.wikimedia.org/wiki/File:Carnelian_sard_(mineral_specimen).jpg",
+  "artist": "Hyperdeath",
+  "license": "CC BY-SA 4.0"
+ },
+ "jasper.jpg": {
+  "ore": "Jasper",
+  "article": "https://en.wikipedia.org/wiki/Jasper",
+  "source": "https://commons.wikimedia.org/wiki/File:Jasper_outcrop_in_the_Bucegi_Mountains.jpg",
+  "artist": "Tommy from Arad",
+  "license": "CC BY 2.0"
+ },
+ "tiger-s-eye.jpg": {
+  "ore": "Tiger's Eye",
+  "article": "https://en.wikipedia.org/wiki/Tiger's_eye",
+  "source": "https://commons.wikimedia.org/wiki/File:Tiger%27s_eye.jpg",
+  "artist": "Marek Novotnak",
+  "license": "CC BY-SA 4.0"
+ },
+ "aquamarine.jpg": {
+  "ore": "Aquamarine",
+  "article": "https://en.wikipedia.org/wiki/Aquamarine_(gem)",
+  "source": "https://commons.wikimedia.org/wiki/File:Aquamarine_P1000141.JPG",
+  "artist": "Gunnar Ries Amphibol",
+  "license": "CC BY-SA 2.5"
+ },
+ "morganite.jpg": {
+  "ore": "Morganite",
+  "article": "https://en.wikipedia.org/wiki/Morganite_(gem)",
+  "source": "https://commons.wikimedia.org/wiki/File:Beryl-178682.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "zircon.jpg": {
+  "ore": "Zircon",
+  "article": "https://en.wikipedia.org/wiki/Zircon",
+  "source": "https://commons.wikimedia.org/wiki/File:Zircon-dtn1a.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "spinel.jpg": {
+  "ore": "Spinel",
+  "article": "https://en.wikipedia.org/wiki/Spinel",
+  "source": "https://commons.wikimedia.org/wiki/File:Calcite-Spinel-dtn37a.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "chrysoberyl.jpg": {
+  "ore": "Chrysoberyl",
+  "article": "https://en.wikipedia.org/wiki/Chrysoberyl",
+  "source": "https://commons.wikimedia.org/wiki/File:Chrysoberyl-282796.jpg",
+  "artist": "Matteo Chinellato",
+  "license": "CC BY-SA 3.0"
+ },
+ "kyanite.jpg": {
+  "ore": "Kyanite",
+  "article": "https://en.wikipedia.org/wiki/Kyanite",
+  "source": "https://commons.wikimedia.org/wiki/File:Kyanite_crystals.jpg",
+  "artist": "User:Aelwyn",
+  "license": "CC BY-SA 3.0"
+ },
+ "staurolite.jpg": {
+  "ore": "Staurolite",
+  "article": "https://en.wikipedia.org/wiki/Staurolite",
+  "source": "https://commons.wikimedia.org/wiki/File:Staurolite-26463.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "andalusite.jpg": {
+  "ore": "Andalusite",
+  "article": "https://en.wikipedia.org/wiki/Andalusite",
+  "source": "https://commons.wikimedia.org/wiki/File:Andalusite_-_Malacheta,_Minas_Gerais,_Brazil.jpg",
+  "artist": "Ivar Leidus",
+  "license": "CC BY-SA 4.0"
+ },
+ "labradorite.jpg": {
+  "ore": "Labradorite",
+  "article": "https://en.wikipedia.org/wiki/Labradorite",
+  "source": "https://commons.wikimedia.org/wiki/File:Labradorite_polie_3(Madagascar).jpg",
+  "artist": "Parent Géry",
+  "license": "Public domain"
+ },
+ "sunstone.jpg": {
+  "ore": "Sunstone",
+  "article": "https://en.wikipedia.org/wiki/Sunstone",
+  "source": "https://commons.wikimedia.org/wiki/File:Sunstone1.jpg",
+  "artist": "John Bailey, incorrectly uploaded by Donsimpson under false copyright tag, released via ticket permission",
+  "license": "Public domain"
+ },
+ "gypsum.jpg": {
+  "ore": "Gypsum",
+  "article": "https://en.wikipedia.org/wiki/Gypsum",
+  "source": "https://commons.wikimedia.org/wiki/File:Gypse_Caresse.jpg",
+  "artist": "Didier Descouens",
+  "license": "CC BY-SA 4.0"
+ },
+ "talc.jpg": {
+  "ore": "Talc",
+  "article": "https://en.wikipedia.org/wiki/Talc",
+  "source": "https://commons.wikimedia.org/wiki/File:Talc-177589.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "apatite.jpg": {
+  "ore": "Apatite",
+  "article": "https://en.wikipedia.org/wiki/Apatite",
+  "source": "https://commons.wikimedia.org/wiki/File:Apatite_on_Siderite_(13156440584).jpg",
+  "artist": "Thomas Spann",
+  "license": "CC BY 2.0"
+ },
+ "chalcopyrite.jpg": {
+  "ore": "Chalcopyrite",
+  "article": "https://en.wikipedia.org/wiki/Chalcopyrite",
+  "source": "https://commons.wikimedia.org/wiki/File:Chalcopyrite-199453.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "bornite.jpg": {
+  "ore": "Bornite",
+  "article": "https://en.wikipedia.org/wiki/Bornite",
+  "source": "https://commons.wikimedia.org/wiki/File:Bornite-Quartz-135210.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "sphalerite.jpg": {
+  "ore": "Sphalerite",
+  "article": "https://en.wikipedia.org/wiki/Sphalerite",
+  "source": "https://commons.wikimedia.org/wiki/File:Sphalerite_-_Creede,_Mineral_County,_Colorado,_USA.jpg",
+  "artist": "Ivar Leidus",
+  "license": "CC BY-SA 4.0"
+ },
+ "realgar.jpg": {
+  "ore": "Realgar",
+  "article": "https://en.wikipedia.org/wiki/Realgar",
+  "source": "https://commons.wikimedia.org/wiki/File:Realgar-229713.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "orpiment.jpg": {
+  "ore": "Orpiment",
+  "article": "https://en.wikipedia.org/wiki/Orpiment",
+  "source": "https://commons.wikimedia.org/wiki/File:Orpiment-148270.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "sulfur.jpg": {
+  "ore": "Sulfur",
+  "article": "https://en.wikipedia.org/wiki/Sulfur",
+  "source": "https://commons.wikimedia.org/wiki/File:Sulfur_-_El_Desierto_mine,_San_Pablo_de_Napa,_Daniel_Campos_Province,_Potos%C3%AD,_Bolivia.jpg",
+  "artist": "Ivar Leidus",
+  "license": "CC BY-SA 4.0"
+ },
+ "silver.jpg": {
+  "ore": "Silver",
+  "article": "https://en.wikipedia.org/wiki/Silver",
+  "source": "https://commons.wikimedia.org/wiki/File:Silver_crystal.jpg",
+  "artist": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
+  "license": "CC BY-SA 3.0 de"
+ },
+ "baryte.jpg": {
+  "ore": "Baryte",
+  "article": "https://en.wikipedia.org/wiki/Baryte",
+  "source": "https://commons.wikimedia.org/wiki/File:Barite_-_Cerro_Warihuyn,_Miraflores,_Huamalies,_Huanuco,_Peru.jpg",
+  "artist": "Ivar Leidus",
+  "license": "CC BY-SA 4.0"
+ },
+ "rhodonite.jpg": {
+  "ore": "Rhodonite",
+  "article": "https://en.wikipedia.org/wiki/Rhodonite",
+  "source": "https://commons.wikimedia.org/wiki/File:8224M-rhodonite3.jpg",
+  "artist": "CarlesMillan",
+  "license": "CC BY-SA 4.0"
+ },
+ "sodalite.jpg": {
+  "ore": "Sodalite",
+  "article": "https://en.wikipedia.org/wiki/Sodalite",
+  "source": "https://commons.wikimedia.org/wiki/File:Sodalith_-_Rohstein.jpg",
+  "artist": "Ra'ike (see also: de:Benutzer:Ra'ike)",
+  "license": "CC BY-SA 3.0"
+ },
+ "smithsonite.jpg": {
+  "ore": "Smithsonite",
+  "article": "https://en.wikipedia.org/wiki/Smithsonite",
+  "source": "https://commons.wikimedia.org/wiki/File:Smithsonite-Willemite-cktsu-23a.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "chrysocolla.jpg": {
+  "ore": "Chrysocolla",
+  "article": "https://en.wikipedia.org/wiki/Chrysocolla",
+  "source": "https://commons.wikimedia.org/wiki/File:Chrysocolla-230109.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "turquoise.jpg": {
+  "ore": "Turquoise",
+  "article": "https://en.wikipedia.org/wiki/Turquoise",
+  "source": "https://commons.wikimedia.org/wiki/File:Turquoise-40031.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "prehnite.jpg": {
+  "ore": "Prehnite",
+  "article": "https://en.wikipedia.org/wiki/Prehnite",
+  "source": "https://commons.wikimedia.org/wiki/File:Prehnite_-_Southbury,_Connecticut,_USA.jpg",
+  "artist": "Ivar Leidus",
+  "license": "CC BY-SA 4.0"
+ },
+ "muscovite.jpg": {
+  "ore": "Muscovite",
+  "article": "https://en.wikipedia.org/wiki/Muscovite",
+  "source": "https://commons.wikimedia.org/wiki/File:Muscovite-Albite-122887.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "epidote.jpg": {
+  "ore": "Epidote",
+  "article": "https://en.wikipedia.org/wiki/Epidote",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%AD%D0%BF%D0%B8%D0%B4%D0%BE%D1%82(%D0%BF%D1%83%D1%88%D0%BA%D0%B8%D0%BD%D0%B8%D1%82).jpg",
+  "artist": "Gleb Korovko",
+  "license": "CC BY 4.0"
+ },
+ "tanzanite.jpg": {
+  "ore": "Tanzanite",
+  "article": "https://en.wikipedia.org/wiki/Tanzanite",
+  "source": "https://commons.wikimedia.org/wiki/File:Zo%C3%AFsite_(Tanzanite).jpg",
+  "artist": "Didier Descouens",
+  "license": "CC BY 3.0"
+ },
+ "apophyllite.jpg": {
+  "ore": "Apophyllite",
+  "article": "https://en.wikipedia.org/wiki/Apophyllite",
+  "source": "https://commons.wikimedia.org/wiki/File:Apophyllite-65547.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "amber.jpg": {
+  "ore": "Amber",
+  "article": "https://en.wikipedia.org/wiki/Amber",
+  "source": "https://commons.wikimedia.org/wiki/File:Amber2.jpg",
+  "artist": "Anders L. Damgaard - www.amber-inclusions.dk - Baltic-amber-beetle",
+  "license": "CC BY-SA 4.0"
+ },
+ "cuprite.jpg": {
+  "ore": "Cuprite",
+  "article": "https://en.wikipedia.org/wiki/Cuprite",
+  "source": "https://commons.wikimedia.org/wiki/File:CupriteUSGOV.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain"
+ },
+ "scheelite.jpg": {
+  "ore": "Scheelite",
+  "article": "https://en.wikipedia.org/wiki/Scheelite",
+  "source": "https://commons.wikimedia.org/wiki/File:Scheelite-224167.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "cassiterite.jpg": {
+  "ore": "Cassiterite",
+  "article": "https://en.wikipedia.org/wiki/Cassiterite",
+  "source": "https://commons.wikimedia.org/wiki/File:4447M-cassiterite.jpg",
+  "artist": "CarlesMillan",
+  "license": "CC BY-SA 3.0"
+ },
+ "rutile.jpg": {
+  "ore": "Rutile",
+  "article": "https://en.wikipedia.org/wiki/Rutile",
+  "source": "https://commons.wikimedia.org/wiki/File:Rutile-ww7a.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "benitoite.jpg": {
+  "ore": "Benitoite",
+  "article": "https://en.wikipedia.org/wiki/Benitoite",
+  "source": "https://commons.wikimedia.org/wiki/File:Benitoite_HD.jpg",
+  "artist": "Didier Descouens",
+  "license": "CC BY-SA 4.0"
+ },
+ "molybdenite.jpg": {
+  "ore": "Molybdenite",
+  "article": "https://en.wikipedia.org/wiki/Molybdenite",
+  "source": "https://commons.wikimedia.org/wiki/File:Molybdenite_quebec2.jpg",
+  "artist": "Didier Descouens",
+  "license": "CC BY 3.0"
+ },
+ "graphite.jpg": {
+  "ore": "Graphite",
+  "article": "https://en.wikipedia.org/wiki/Graphite",
+  "source": "https://commons.wikimedia.org/wiki/File:Graphite-233436.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "danburite.jpg": {
+  "ore": "Danburite",
+  "article": "https://en.wikipedia.org/wiki/Danburite",
+  "source": "https://commons.wikimedia.org/wiki/File:Danburite-162634.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "dolomite.jpg": {
+  "ore": "Dolomite",
+  "article": "https://en.wikipedia.org/wiki/Dolomite_(mineral)",
+  "source": "https://commons.wikimedia.org/wiki/File:Dolomite_Luzenac.jpg",
+  "artist": "Didier Descouens",
+  "license": "CC BY-SA 4.0"
+ },
+ "chalcanthite.jpg": {
+  "ore": "Chalcanthite",
+  "article": "https://en.wikipedia.org/wiki/Chalcanthite",
+  "source": "https://commons.wikimedia.org/wiki/File:Chalcanthitefrance.jpg",
+  "artist": "Didier Descouens",
+  "license": "CC BY-SA 3.0"
+ },
+ "larimar.jpg": {
+  "ore": "Larimar",
+  "article": "https://en.wikipedia.org/wiki/Larimar",
+  "source": "https://commons.wikimedia.org/wiki/File:Larimar.jpg",
+  "artist": "No machine-readable author provided. Vassil assumed (based on copyright claims).",
+  "license": "Public domain"
+ },
+ "charoite.jpg": {
+  "ore": "Charoite",
+  "article": "https://en.wikipedia.org/wiki/Charoite",
+  "source": "https://commons.wikimedia.org/wiki/File:Czaroit1.jpg",
+  "artist": "Piotr Sosnowski",
+  "license": "CC BY 3.0"
+ },
+ "sugilite.jpg": {
+  "ore": "Sugilite",
+  "article": "https://en.wikipedia.org/wiki/Sugilite",
+  "source": "https://commons.wikimedia.org/wiki/File:Smithsonian_Exhibit_Stone.jpg",
+  "artist": "RDCnet",
+  "license": "CC BY-SA 4.0"
+ },
+ "nephrite.jpg": {
+  "ore": "Nephrite",
+  "article": "https://en.wikipedia.org/wiki/Nephrite",
+  "source": "https://commons.wikimedia.org/wiki/File:Nephrite_jordanow_slaski.jpg",
+  "artist": "Piotr Sosnowski",
+  "license": "CC BY-SA 4.0"
+ },
+ "hemimorphite.jpg": {
+  "ore": "Hemimorphite",
+  "article": "https://en.wikipedia.org/wiki/Hemimorphite",
+  "source": "https://commons.wikimedia.org/wiki/File:Hemimorphite_-_Mapimi,_Durango,_Mexico.jpg",
+  "artist": "Ivar Leidus",
+  "license": "CC BY-SA 4.0"
+ },
+ "borax.jpg": {
+  "ore": "Borax",
+  "article": "https://en.wikipedia.org/wiki/Borax",
+  "source": "https://commons.wikimedia.org/wiki/File:Borax_crystals.jpg",
+  "artist": "Aram Dulyan (User:Aramgutang)",
+  "license": "Public domain"
+ },
+ "siderite.jpg": {
+  "ore": "Siderite",
+  "article": "https://en.wikipedia.org/wiki/Siderite",
+  "source": "https://commons.wikimedia.org/wiki/File:Harvard_Museum_of_Natural_History._Siderite._Gilman,_Eagle_Co.,_CO_(DerHexer)_2012-07-20.jpg",
+  "artist": "DerHexer, Wikimedia Commons",
+  "license": "CC BY-SA 4.0"
+ },
+ "bismuth.jpg": {
+  "ore": "Bismuth",
+  "article": "https://en.wikipedia.org/wiki/Bismuth",
+  "source": "https://commons.wikimedia.org/wiki/File:Bismuth_crystals_and_1cm3_cube.jpg",
+  "artist": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
+  "license": "FAL"
+ },
+ "schorl.jpg": {
+  "ore": "Schorl",
+  "article": "https://en.wikipedia.org/wiki/Tourmaline",
+  "source": "https://commons.wikimedia.org/wiki/File:Tourmaline-121240.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "willemite.jpg": {
+  "ore": "Willemite",
+  "article": "https://en.wikipedia.org/wiki/Willemite",
+  "source": "https://commons.wikimedia.org/wiki/File:Willemite-168225.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "kunzite.jpg": {
+  "ore": "Kunzite",
+  "article": "https://en.wikipedia.org/wiki/Spodumene",
+  "source": "https://commons.wikimedia.org/wiki/File:Spodumene-usa59abg.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "vesuvianite.jpg": {
+  "ore": "Vesuvianite",
+  "article": "https://en.wikipedia.org/wiki/Vesuvianite",
+  "source": "https://commons.wikimedia.org/wiki/File:Vesuvianite-242685.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "dioptase.jpg": {
+  "ore": "Dioptase",
+  "article": "https://en.wikipedia.org/wiki/Dioptase",
+  "source": "https://commons.wikimedia.org/wiki/File:Dioptase,_quartz_1100.2612.jpg",
+  "artist": "Géry PARENT",
+  "license": "CC BY-SA 4.0"
+ },
+ "ulexite.jpg": {
+  "ore": "Ulexite",
+  "article": "https://en.wikipedia.org/wiki/Ulexite",
+  "source": "https://commons.wikimedia.org/wiki/File:Ulexite-Calcite-40062.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "marcasite.jpg": {
+  "ore": "Marcasite",
+  "article": "https://en.wikipedia.org/wiki/Marcasite",
+  "source": "https://commons.wikimedia.org/wiki/File:MarcassiteII.jpg",
+  "artist": "Didier Descouens",
+  "license": "CC BY-SA 4.0"
+ },
+ "chalcedony.jpg": {
+  "ore": "Chalcedony",
+  "article": "https://en.wikipedia.org/wiki/Chalcedony",
+  "source": "https://commons.wikimedia.org/wiki/File:Quartz-46809.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "petrified-wood.jpg": {
+  "ore": "Petrified Wood",
+  "article": "https://en.wikipedia.org/wiki/Petrified_wood",
+  "source": "https://commons.wikimedia.org/wiki/File:Polished_slice_of_petrified_wood.jpg",
+  "artist": "Michael Gäbler",
+  "license": "CC BY 3.0"
+ },
+ "heliodor.jpg": {
+  "ore": "Heliodor",
+  "article": "https://en.wikipedia.org/wiki/Beryl",
+  "source": "https://commons.wikimedia.org/wiki/File:Beryl09.jpg",
+  "artist": "Reno Chris at English Wikipedia",
+  "license": "Public domain"
+ },
+ "red-beryl.jpg": {
+  "ore": "Red Beryl",
+  "article": "https://en.wikipedia.org/wiki/Red_beryl",
+  "source": "https://commons.wikimedia.org/wiki/File:Beryl-23651.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "alexandrite.jpg": {
+  "ore": "Alexandrite",
+  "article": "https://en.wikipedia.org/wiki/Chrysoberyl",
+  "source": "https://commons.wikimedia.org/wiki/File:Chrysoberyl-282796.jpg",
+  "artist": "Matteo Chinellato",
+  "license": "CC BY-SA 3.0"
+ },
+ "heliotrope.jpg": {
+  "ore": "Bloodstone",
+  "article": "https://en.wikipedia.org/wiki/Heliotrope_(bloodstone)",
+  "source": "https://commons.wikimedia.org/wiki/File:Quarz_-_Heliotrop_(Blutjaspis).JPG",
+  "artist": "Ra'ike (see also: de:Benutzer:Ra'ike)",
+  "license": "CC BY-SA 3.0"
+ },
+ "chrysoprase.jpg": {
+  "ore": "Chrysoprase",
+  "article": "https://en.wikipedia.org/wiki/Chrysoprase",
+  "source": "https://commons.wikimedia.org/wiki/File:Chryzopras_Polsko.jpg",
+  "artist": "Xth-Floor",
+  "license": "CC BY-SA 3.0"
+ },
+ "aventurine.jpg": {
+  "ore": "Aventurine",
+  "article": "https://en.wikipedia.org/wiki/Aventurine",
+  "source": "https://commons.wikimedia.org/wiki/File:Aventurine.jpg",
+  "artist": "Doobuzz at English Wikipedia",
+  "license": "CC BY-SA 3.0"
+ },
+ "ametrine.jpg": {
+  "ore": "Ametrine",
+  "article": "https://en.wikipedia.org/wiki/Ametrine",
+  "source": "https://commons.wikimedia.org/wiki/File:Ametrin_from_Bolivia.jpg",
+  "artist": "Ra'ike (see also: de:Benutzer:Ra'ike)",
+  "license": "CC BY-SA 3.0"
+ },
+ "lazulite.jpg": {
+  "ore": "Lazulite",
+  "article": "https://en.wikipedia.org/wiki/Lazulite",
+  "source": "https://commons.wikimedia.org/wiki/File:Lazulite-tmix07-168a.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "hau-yne.jpg": {
+  "ore": "Haüyne",
+  "article": "https://en.wikipedia.org/wiki/Hauyne",
+  "source": "https://commons.wikimedia.org/wiki/File:Hauyne-169903.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "diopside.jpg": {
+  "ore": "Diopside",
+  "article": "https://en.wikipedia.org/wiki/Diopside",
+  "source": "https://commons.wikimedia.org/wiki/File:Diopside_Aoste.jpg",
+  "artist": "Didier Descouens",
+  "license": "CC BY-SA 3.0"
+ },
+ "phenakite.jpg": {
+  "ore": "Phenakite",
+  "article": "https://en.wikipedia.org/wiki/Phenakite",
+  "source": "https://commons.wikimedia.org/wiki/File:Fenacitas.jpg",
+  "artist": "WesternDevil",
+  "license": "CC BY-SA 3.0"
+ },
+ "euclase.jpg": {
+  "ore": "Euclase",
+  "article": "https://en.wikipedia.org/wiki/Euclase",
+  "source": "https://commons.wikimedia.org/wiki/File:Euclase-denv08-26a.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "howlite.jpg": {
+  "ore": "Howlite",
+  "article": "https://en.wikipedia.org/wiki/Howlite",
+  "source": "https://en.wikipedia.org/wiki/File:Howlite.jpg",
+  "artist": "Ronnie Van Dommelen",
+  "license": "CC-BY-SA-3.0"
+ },
+ "clinochlore.jpg": {
+  "ore": "Seraphinite",
+  "article": "https://en.wikipedia.org/wiki/Chlorite_group",
+  "source": "https://commons.wikimedia.org/wiki/File:ChloriteUSGOV.jpg",
+  "artist": "不明",
+  "license": "Public domain"
+ },
+ "magnesite.jpg": {
+  "ore": "Magnesite",
+  "article": "https://en.wikipedia.org/wiki/Magnesite",
+  "source": "https://commons.wikimedia.org/wiki/File:Magnesite-121892.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "stilbite.jpg": {
+  "ore": "Stilbite",
+  "article": "https://en.wikipedia.org/wiki/Stilbite",
+  "source": "https://commons.wikimedia.org/wiki/File:Fluorapophyllite-Stilbite-Ca-indi-52b.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "heulandite.jpg": {
+  "ore": "Heulandite",
+  "article": "https://en.wikipedia.org/wiki/Heulandite",
+  "source": "https://commons.wikimedia.org/wiki/File:Heulandite-160733.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "natrolite.jpg": {
+  "ore": "Natrolite",
+  "article": "https://en.wikipedia.org/wiki/Natrolite",
+  "source": "https://commons.wikimedia.org/wiki/File:Natroliteinde1.jpg",
+  "artist": "Didier Descouens",
+  "license": "CC BY-SA 4.0"
+ },
+ "okenite.jpg": {
+  "ore": "Okenite",
+  "article": "https://en.wikipedia.org/wiki/Okenite",
+  "source": "https://commons.wikimedia.org/wiki/File:Okenit,_Gyrolith,_Prehnit._Indien...2H1A6998OB.jpg",
+  "artist": "Kora27",
+  "license": "CC BY-SA 4.0"
+ },
+ "cavansite.jpg": {
+  "ore": "Cavansite",
+  "article": "https://en.wikipedia.org/wiki/Cavansite",
+  "source": "https://commons.wikimedia.org/wiki/File:Cavansite-121680.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "variscite.jpg": {
+  "ore": "Variscite",
+  "article": "https://en.wikipedia.org/wiki/Variscite",
+  "source": "https://commons.wikimedia.org/wiki/File:Variscite-Pyrite-179447.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "vivianite.jpg": {
+  "ore": "Vivianite",
+  "article": "https://en.wikipedia.org/wiki/Vivianite",
+  "source": "https://commons.wikimedia.org/wiki/File:7314M-vivianite2.jpg",
+  "artist": "CarlesMillan",
+  "license": "CC BY-SA 4.0"
+ },
+ "pyromorphite.jpg": {
+  "ore": "Pyromorphite",
+  "article": "https://en.wikipedia.org/wiki/Pyromorphite",
+  "source": "https://commons.wikimedia.org/wiki/File:Pyromorphite_-_Santa_Eufemia,_Cordoba,_Spain.jpg",
+  "artist": "Ivar Leidus",
+  "license": "CC BY-SA 4.0"
+ },
+ "vanadinite.jpg": {
+  "ore": "Vanadinite",
+  "article": "https://en.wikipedia.org/wiki/Vanadinite",
+  "source": "https://commons.wikimedia.org/wiki/File:Mibladene_Vanadinite.jpg",
+  "artist": "Didier Descouens",
+  "license": "CC BY-SA 4.0"
+ },
+ "wulfenite.jpg": {
+  "ore": "Wulfenite",
+  "article": "https://en.wikipedia.org/wiki/Wulfenite",
+  "source": "https://commons.wikimedia.org/wiki/File:Wulfenite_-_Red_Cloud_mine,_La_Paz_Co.,_Arizona,_USA.jpg",
+  "artist": "Ivar Leidus",
+  "license": "CC BY-SA 4.0"
+ },
+ "crocoite.jpg": {
+  "ore": "Crocoite",
+  "article": "https://en.wikipedia.org/wiki/Crocoite",
+  "source": "https://commons.wikimedia.org/wiki/File:Crocoite_from_the_Dundas_extended_mine,_Dundas,_Tasmania,_Australia.jpg",
+  "artist": "JJ Harrison (https://www.jjharrison.com.au/)",
+  "license": "CC BY-SA 2.5"
+ },
+ "cerussite.jpg": {
+  "ore": "Cerussite",
+  "article": "https://en.wikipedia.org/wiki/Cerussite",
+  "source": "https://commons.wikimedia.org/wiki/File:Cerussite_-_Nakhlak_mine,_Anarak,_Esfahan,_Iran.jpg",
+  "artist": "Ivar Leidus",
+  "license": "CC BY-SA 4.0"
+ },
+ "linarite.jpg": {
+  "ore": "Linarite",
+  "article": "https://en.wikipedia.org/wiki/Linarite",
+  "source": "https://commons.wikimedia.org/wiki/File:Linarite-162465.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "atacamite.jpg": {
+  "ore": "Atacamite",
+  "article": "https://en.wikipedia.org/wiki/Atacamite",
+  "source": "https://commons.wikimedia.org/wiki/File:Atacamite_on_malachite_-_Mt_Gunson_mines,_South_Australia.jpg",
+  "artist": "Ivar Leidus",
+  "license": "CC BY-SA 4.0"
+ },
+ "covellite.jpg": {
+  "ore": "Covellite",
+  "article": "https://en.wikipedia.org/wiki/Covellite",
+  "source": "https://commons.wikimedia.org/wiki/File:Covellite-252597.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "arsenopyrite.jpg": {
+  "ore": "Arsenopyrite",
+  "article": "https://en.wikipedia.org/wiki/Arsenopyrite",
+  "source": "https://commons.wikimedia.org/wiki/File:Arsenopyrite-117874.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "tetrahedrite.jpg": {
+  "ore": "Tetrahedrite",
+  "article": "https://en.wikipedia.org/wiki/Tetrahedrite",
+  "source": "https://commons.wikimedia.org/wiki/File:Tetrahedrite_-_Black_Pine_mine,_Granite_Co.,_Montana,_USA.jpg",
+  "artist": "Ivar Leidus",
+  "license": "CC BY-SA 4.0"
+ },
+ "pyrargyrite.jpg": {
+  "ore": "Pyrargyrite",
+  "article": "https://en.wikipedia.org/wiki/Pyrargyrite",
+  "source": "https://commons.wikimedia.org/wiki/File:Pyrargyrite-177493.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "wolframite.jpg": {
+  "ore": "Wolframite",
+  "article": "https://en.wikipedia.org/wiki/Wolframite",
+  "source": "https://commons.wikimedia.org/wiki/File:Wolframiteportugal3.jpg",
+  "artist": "Didier Descouens",
+  "license": "CC BY-SA 4.0"
+ },
+ "chromite.jpg": {
+  "ore": "Chromite",
+  "article": "https://en.wikipedia.org/wiki/Chromite",
+  "source": "https://commons.wikimedia.org/wiki/File:Chromite-201529.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "ilmenite.jpg": {
+  "ore": "Ilmenite",
+  "article": "https://en.wikipedia.org/wiki/Ilmenite",
+  "source": "https://commons.wikimedia.org/wiki/File:Ilmenite-155036.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "pyrolusite.jpg": {
+  "ore": "Pyrolusite",
+  "article": "https://en.wikipedia.org/wiki/Pyrolusite",
+  "source": "https://commons.wikimedia.org/wiki/File:Pyrolusite_-_USGS_ID_Stose,_GW_1425.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "Public domain"
+ },
+ "analcime.jpg": {
+  "ore": "Analcime",
+  "article": "https://en.wikipedia.org/wiki/Analcime",
+  "source": "https://commons.wikimedia.org/wiki/File:Analcime_-_Kahwan_Mountain,_Semnan,_Iran.jpg",
+  "artist": "Ivar Leidus",
+  "license": "CC BY-SA 4.0"
+ },
+ "demantoid.jpg": {
+  "ore": "Demantoid",
+  "article": "https://en.wikipedia.org/wiki/Demantoid",
+  "source": "https://commons.wikimedia.org/wiki/File:Andradite-Stilbite-Ca-dem05a.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "tsavorite.jpg": {
+  "ore": "Tsavorite",
+  "article": "https://en.wikipedia.org/wiki/Tsavorite",
+  "source": "https://commons.wikimedia.org/wiki/File:Graphite-Grossular-Strontiumapatite-d06-195a.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "spessartine.jpg": {
+  "ore": "Spessartine",
+  "article": "https://en.wikipedia.org/wiki/Spessartine",
+  "source": "https://commons.wikimedia.org/wiki/File:Garnet,_quartz,_feldspar_5.jpg",
+  "artist": "Géry PARENT",
+  "license": "Public domain"
+ },
+ "goethite.jpg": {
+  "ore": "Goethite",
+  "article": "https://en.wikipedia.org/wiki/Goethite",
+  "source": "https://commons.wikimedia.org/wiki/File:Goethite-169735.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "aurichalcite.jpg": {
+  "ore": "Aurichalcite",
+  "article": "https://en.wikipedia.org/wiki/Aurichalcite",
+  "source": "https://commons.wikimedia.org/wiki/File:Aurichalcite-Calcite-aur08b.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "neptunite.jpg": {
+  "ore": "Neptunite",
+  "article": "https://en.wikipedia.org/wiki/Neptunite",
+  "source": "https://commons.wikimedia.org/wiki/File:Neptunite,_b%C3%A9nito%C3%AFte,_joaquinite-(Ce)_sur_natrolite_et_serpentine_(USA)_2.jpg",
+  "artist": "Géry PARENT",
+  "license": "Public domain"
+ },
+ "lepidolite.jpg": {
+  "ore": "Lepidolite",
+  "article": "https://en.wikipedia.org/wiki/Lepidolite",
+  "source": "https://commons.wikimedia.org/wiki/File:Boromuscovite-Lepidolite-ch38a.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "biotite.jpg": {
+  "ore": "Biotite",
+  "article": "https://en.wikipedia.org/wiki/Biotite",
+  "source": "https://commons.wikimedia.org/wiki/File:Biotite_aggregate_-_Ochtendung,_Eifel,_Germany.jpg",
+  "artist": "Fred Kruijen",
+  "license": "CC BY-SA 3.0 nl"
+ },
+ "perovskite.jpg": {
+  "ore": "Perovskite",
+  "article": "https://en.wikipedia.org/wiki/Perovskite",
+  "source": "https://commons.wikimedia.org/wiki/File:Perovskite-155026.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "selenite.jpg": {
+  "ore": "Selenite",
+  "article": "https://en.wikipedia.org/wiki/Selenite_(gypsum)",
+  "source": "https://commons.wikimedia.org/wiki/File:Gypse-s%C3%A9l%C3%A9nite_3.jpeg",
+  "artist": "Parent Géry",
+  "license": "CC BY-SA 3.0"
+ },
+ "desert-rose.jpg": {
+  "ore": "Desert Rose",
+  "article": "https://en.wikipedia.org/wiki/Desert_rose_(crystal)",
+  "source": "https://commons.wikimedia.org/wiki/File:Roses_des_Sables_Tunisie.jpg",
+  "artist": "Didier Descouens",
+  "license": "CC BY-SA 4.0"
+ },
+ "moldavite.jpg": {
+  "ore": "Moldavite",
+  "article": "https://en.wikipedia.org/wiki/Moldavite",
+  "source": "https://commons.wikimedia.org/wiki/File:Moldavite_No.2.jpg",
+  "artist": "Onohej zlatove",
+  "license": "CC BY-SA 4.0"
+ },
+ "almandine.jpg": {
+  "ore": "Almandine",
+  "article": "https://en.wikipedia.org/wiki/Almandine",
+  "source": "https://commons.wikimedia.org/wiki/File:Almandin.jpg",
+  "artist": "Didier Descouens",
+  "license": "CC BY-SA 4.0"
+ },
+ "pyrope.jpg": {
+  "ore": "Pyrope",
+  "article": "https://en.wikipedia.org/wiki/Pyrope",
+  "source": "https://commons.wikimedia.org/wiki/File:Pyrope-260132.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "grossular.jpg": {
+  "ore": "Grossular",
+  "article": "https://en.wikipedia.org/wiki/Grossular",
+  "source": "https://commons.wikimedia.org/wiki/File:Grossular-ww51a.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "sillimanite.jpg": {
+  "ore": "Sillimanite",
+  "article": "https://en.wikipedia.org/wiki/Sillimanite",
+  "source": "https://commons.wikimedia.org/wiki/File:Sillimanite-k302a.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "axinite.jpg": {
+  "ore": "Axinite",
+  "article": "https://en.wikipedia.org/wiki/Axinite",
+  "source": "https://commons.wikimedia.org/wiki/File:Axinite-Mn_-_Canta,_Lima,_Peru.jpg",
+  "artist": "Ivar Leidus",
+  "license": "CC BY-SA 4.0"
+ },
+ "scapolite.jpg": {
+  "ore": "Scapolite",
+  "article": "https://en.wikipedia.org/wiki/Scapolite",
+  "source": "https://commons.wikimedia.org/wiki/File:Scapolite,_elba%C3%AFte,_cleavelandite_7100.1.2830.jpg",
+  "artist": "Géry PARENT",
+  "license": "CC BY-SA 4.0"
+ },
+ "anhydrite.jpg": {
+  "ore": "Anhydrite",
+  "article": "https://en.wikipedia.org/wiki/Anhydrite",
+  "source": "https://commons.wikimedia.org/wiki/File:Anhydrite_HMNH1.jpg",
+  "artist": "Alcinoe",
+  "license": "Public domain"
+ },
+ "cryolite.jpg": {
+  "ore": "Cryolite",
+  "article": "https://en.wikipedia.org/wiki/Cryolite",
+  "source": "https://commons.wikimedia.org/wiki/File:816-_Ivigtut_-_cryolite.jpg",
+  "artist": "Didier Descouens",
+  "license": "CC BY-SA 3.0"
+ },
+ "strontianite.jpg": {
+  "ore": "Strontianite",
+  "article": "https://en.wikipedia.org/wiki/Strontianite",
+  "source": "https://commons.wikimedia.org/wiki/File:Mineraly.sk_-_stroncianit.jpg",
+  "artist": "不明",
+  "license": "CC BY 2.0"
+ },
+ "witherite.jpg": {
+  "ore": "Witherite",
+  "article": "https://en.wikipedia.org/wiki/Witherite",
+  "source": "https://commons.wikimedia.org/wiki/File:Witherite-48305.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "rosasite.jpg": {
+  "ore": "Rosasite",
+  "article": "https://en.wikipedia.org/wiki/Rosasite",
+  "source": "https://commons.wikimedia.org/wiki/File:Rosasite-291101.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "brochantite.jpg": {
+  "ore": "Brochantite",
+  "article": "https://en.wikipedia.org/wiki/Brochantite",
+  "source": "https://commons.wikimedia.org/wiki/File:Brochantite-74903.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "chalcocite.jpg": {
+  "ore": "Chalcocite",
+  "article": "https://en.wikipedia.org/wiki/Chalcocite",
+  "source": "https://commons.wikimedia.org/wiki/File:Chalcocite-253980.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "platinum.jpg": {
+  "ore": "Platinum",
+  "article": "https://en.wikipedia.org/wiki/Platinum",
+  "source": "https://commons.wikimedia.org/wiki/File:Platinum_crystals.jpg",
+  "artist": "Periodictableru",
+  "license": "CC BY 3.0"
+ },
+ "erythrite.jpg": {
+  "ore": "Erythrite",
+  "article": "https://en.wikipedia.org/wiki/Erythrite",
+  "source": "https://commons.wikimedia.org/wiki/File:%C3%89rythrite_(Maroc).jpg",
+  "artist": "Géry Parent",
+  "license": "Copyrighted free use"
+ },
+ "orthoclase.jpg": {
+  "ore": "Orthoclase",
+  "article": "https://en.wikipedia.org/wiki/Orthoclase",
+  "source": "https://commons.wikimedia.org/wiki/File:OrthoclaseBresil.jpg",
+  "artist": "Didier Descouens",
+  "license": "CC BY-SA 4.0"
+ },
+ "albite.jpg": {
+  "ore": "Albite",
+  "article": "https://en.wikipedia.org/wiki/Albite",
+  "source": "https://commons.wikimedia.org/wiki/File:Albite_-_Crete_(Kriti)_Island,_Greece.jpg",
+  "artist": "Rock Currier",
+  "license": "CC BY 3.0"
+ },
+ "zoisite.jpg": {
+  "ore": "Zoisite",
+  "article": "https://en.wikipedia.org/wiki/Zoisite",
+  "source": "https://commons.wikimedia.org/wiki/File:Zoisite-33616.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "datolite.jpg": {
+  "ore": "Datolite",
+  "article": "https://en.wikipedia.org/wiki/Datolite",
+  "source": "https://commons.wikimedia.org/wiki/File:Datolite-rom25c.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "titanite.jpg": {
+  "ore": "Titanite",
+  "article": "https://en.wikipedia.org/wiki/Titanite",
+  "source": "https://commons.wikimedia.org/wiki/File:Titanite_crystals_on_Amphibole_-_Ochtendung,_Eifel,_Germany.jpg",
+  "artist": "Fred Kruijen",
+  "license": "CC BY-SA 3.0 nl"
+ },
+ "anatase.jpg": {
+  "ore": "Anatase",
+  "article": "https://en.wikipedia.org/wiki/Anatase",
+  "source": "https://commons.wikimedia.org/wiki/File:Anatase_Oisans.jpg",
+  "artist": "Didier Descouens",
+  "license": "CC BY-SA 4.0"
+ },
+ "wavellite.jpg": {
+  "ore": "Wavellite",
+  "article": "https://en.wikipedia.org/wiki/Wavellite",
+  "source": "https://commons.wikimedia.org/wiki/File:Wavellite-162460.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "mimetite.jpg": {
+  "ore": "Mimetite",
+  "article": "https://en.wikipedia.org/wiki/Mimetite",
+  "source": "https://commons.wikimedia.org/wiki/File:Mimetite_-_Congreso-Le%C3%B3n_mines,_San_Pedro_Corralitos,_Chihuahua,_Mexico.jpg",
+  "artist": "Ivar Leidus",
+  "license": "CC BY-SA 4.0"
+ },
+ "anglesite.jpg": {
+  "ore": "Anglesite",
+  "article": "https://en.wikipedia.org/wiki/Anglesite",
+  "source": "https://commons.wikimedia.org/wiki/File:Angl%C3%A9site,_gal%C3%A8ne,_soufre_300-4-5394.JPG",
+  "artist": "Parent Géry",
+  "license": "CC BY-SA 3.0"
+ },
+ "sylvite.jpg": {
+  "ore": "Sylvite",
+  "article": "https://en.wikipedia.org/wiki/Sylvite",
+  "source": "https://commons.wikimedia.org/wiki/File:Mineral_Silvina_GDFL105.jpg",
+  "artist": "Luis Miguel Bugallo Sánchez (Lmbuga Commons)(Lmbuga Galipedia) Publicada por/Publish by: Luis Miguel Bugallo Sánchez",
+  "license": "CC BY-SA 3.0"
+ },
+ "jet.jpg": {
+  "ore": "Jet",
+  "article": "https://en.wikipedia.org/wiki/Jet_(gemstone)",
+  "source": "https://commons.wikimedia.org/wiki/File:Sample_of_jet_2013.JPG",
+  "artist": "Geni",
+  "license": "CC BY-SA 4.0"
+ },
+ "pyrrhotite.jpg": {
+  "ore": "Pyrrhotite",
+  "article": "https://en.wikipedia.org/wiki/Pyrrhotite",
+  "source": "https://commons.wikimedia.org/wiki/File:Pyrrhotite-Sphalerite-Quartz-195225.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0"
+ },
+ "cobaltite.jpg": {
+  "ore": "Cobaltite",
+  "article": "https://en.wikipedia.org/wiki/Cobaltite",
+  "source": "https://commons.wikimedia.org/wiki/File:Koboltglans.jpg",
+  "artist": "User Tor Svensson",
+  "license": "CC BY-SA 3.0"
+ },
+ "nickeline.jpg": {
+  "ore": "Nickeline",
+  "article": "https://en.wikipedia.org/wiki/Nickeline",
+  "source": "https://commons.wikimedia.org/wiki/File:Nickeline.jpg",
+  "artist": "Didier Descouens",
+  "license": "CC BY-SA 3.0"
+ },
+ "acanthite.jpg": {
+  "ore": "Acanthite",
+  "article": "https://en.wikipedia.org/wiki/Acanthite",
+  "source": "https://commons.wikimedia.org/wiki/File:Acanthite_-_Imiter_mine,_Jbel_Saghro,_Tinghir,_Dr%C3%A2a-Tafilalet,_Morocco.jpg",
+  "artist": "Ivar Leidus",
+  "license": "CC BY-SA 4.0"
+ }
+}
