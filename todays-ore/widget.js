@@ -115,15 +115,16 @@ widget = {
         Spacer(M.height(4)), list(M.weight(1), H - 2 * E - fx - 8 - heroH, 54));
     }
     if (f === "wide") {
-      // The label column takes the larger share, so the name can be large; the photo fills the rest, the note on a dark strip at its foot.
-      const lw = (W - 2 * E - 12) * 1.35 / 2.35, pw = (W - 2 * E - 12) / 2.35 - 24;
+      // The label column is only as wide as the name needs at 20 sp (and its other name), so the photo gets the rest; the note on a dark strip at its foot.
+      const avail = W - 2 * E - 12, need = Math.max(wOf(name) * 20 * fs / 0.95, aka ? (aka.length + 2) * 10.5 * fs : 0, origin.length * 13 * fs, 100);
+      const lw = Math.min(need, avail * 0.6), pw = avail - lw - 24;
       // The note on one line, a little smaller if need be. In the narrowest cell, where it would break inside a word, it gives way to the photo.
       const noteText = note.length * 10 * fs * 1.05 <= pw ? say(note, 13, Normal, Color.White, M, { autoSize: TextAutoSize.StepBased({ minFontSize: 10, maxFontSize: 13 }) }) : null;
       const panel = Box(M.weight(1).fillMaxHeight().clip(RoundedCornerShape(16)).background(K.box).clickable(openUrl(pageOf(o))).semantics({ contentDescription: name + "の写真、" + note }), { contentAlignment: Alignment.BottomStart },
         url ? Image(url, M.fillMaxSize(), { contentScale: ContentScale.Crop }) : Box(M.fillMaxSize().padding({ top: 10 }), { contentAlignment: Alignment.TopCenter }, gem(color, 36)),
         noteText ? Box(M.fillMaxWidth().background(Color(0xB0241910)).padding({ horizontal: 12, vertical: 8 }), noteText) : null);
       return root(Row(M.fillMaxSize(), { horizontalArrangement: Arrangement.spacedBy(12) },
-        Column(M.weight(1.35).fillMaxHeight(), Row(M.fillMaxWidth(), { ...middle, horizontalArrangement: Arrangement.spacedBy(8) }, fox(H >= 190 * fs ? 42 : 32), lab(lw - (H >= 190 * fs ? 94 : 84)), shuffle(36)), Spacer(M.height(6)),
+        Column(M.width(lw).fillMaxHeight(), Row(M.fillMaxWidth(), { ...middle, horizontalArrangement: Arrangement.spacedBy(8) }, fox(H >= 190 * fs ? 42 : 32), shuffle(36)), Spacer(M.height(6)),
           heroLine(lw, 0.95), sub(lw, 170), Spacer(M.weight(1)), H >= 190 * fs ? [say(origin, origin.length * 15 * fs <= lw * 0.95 ? 15 : 13, Normal, K.soft, M, { maxLines: 2 }), Spacer(M.height(4)),
           say(hardLine(lw), 15, SemiBold, K.ink, M, { maxLines: 2 })] : [origin.length * 13 * fs <= lw * 0.9 ? say(origin, 13, Normal, K.soft) : null, say("硬度" + hard, 13, Normal, K.soft)]),
         panel));
