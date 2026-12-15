@@ -1,0 +1,45 @@
+name: 今日の鉱石の写真を取ってくる
+
+# ores.json に石を足したら、写真を取ってきて todays-ore/photos/ に置く。
+# 週に1回、消えた写真がないかも見直す。手で動かすときは Actions の画面から「Run workflow」。
+on:
+  push:
+    branches: [main]
+    paths:
+      - todays-ore/ores.json
+      - todays-ore/tools/fill-photos.mjs
+      - .github/workflows/fill-photos.yml
+  schedule:
+    - cron: "17 18 * * 0"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 全部の写真を取り直す
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fill-photos
+  cancel-in-progress: false
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 写真を取ってくる
+        run: node todays-ore/tools/fill-photos.mjs ${{ inputs.force && '--force' || '' }}
+      - name: 変わっていたらコミット
+        run: |
+          git add todays-ore
+          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "今日の鉱石: 写真を更新（自動）"
+          git push
