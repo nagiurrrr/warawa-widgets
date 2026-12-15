@@ -1,6 +1,6 @@
 // 今日の鉱石: 毎日ひとつ、名前・産地・硬度・色・ひとことと写真を標本ラベルのように。わらわの印つき。
 const M = Modifier, P = ColorProvider, { Normal, Medium, SemiBold, Bold } = FontWeight;
-const K = { ground: P("#3A2D63", "#1E1736"), ink: P("#FFFFFF", "#FFFFFF"), soft: P("#D6CEEB", "#C3BADB"), muted: P("#C2B8DD", "#A99FC6"), box: P("#4B3D7C", "#2E2552"), line: P("#9A8FC4", "#7A6FA6"),
+const K = { ground: P(Color(0xB83A2D63), Color(0xB81E1736)), ink: P("#FFFFFF", "#FFFFFF"), soft: P("#ECE7F8", "#DDD6EE"), muted: P("#DCD4EE", "#C8BFE0"), box: P("#4B3D7C", "#3C3170"), line: P("#9A8FC4", "#7A6FA6"),
   accent: P("#F4B860", "#F4B860"), onAccent: P("#2A1F45", "#1E1736"), track: P("#5E5092", "#3E3468") };
 const ICON = "https://raw.githubusercontent.com/nagiurrrr/warawa-widgets/main/icon.png";
 const API = lang => "https://" + lang + ".wikipedia.org/w/api.php?action=query&prop=pageimages&pithumbsize=330&format=json&formatversion=2&redirects=1&titles=";
@@ -80,9 +80,9 @@ const gem = (c, s) => Canvas(M.size(s), { viewport: [40, 40] }, d => {
 });
 
 widget = {
-  initialState: { skip: 0, pics: null, picsAt: 0 }, refreshMinutes: 720, leftOut: { small: ["next"] },
+  initialState: { skip: 0, photos: null, photosAt: 0 }, refreshMinutes: 720, leftOut: { small: ["next"] },
   async load(ctx) {
-    if (ctx.state.pics && ctx.now - ctx.state.picsAt < 7 * DAY) return;
+    if (ctx.state.photos && ctx.now - ctx.state.photosAt < 7 * DAY) return;
     // One request for all titles; the photo of each, or null.
     const ask = async (lang, titles) => {
       const r = await fetch(API(lang) + encodeURIComponent(titles.join("|")));
@@ -91,12 +91,12 @@ widget = {
       if (!Array.isArray(q?.pages)) throw new Error("shape");
       const follow = t => { for (const list of [q.normalized ?? [], q.redirects ?? []]) for (const n of list) if (n.from === t) t = n.to; return t; };
       const src = {}; for (const p of q.pages) src[p.title] = p.thumbnail?.source ?? null;
-      return titles.map(t => { const s = src[follow(t)]; return typeof s === "string" && s.startsWith("https://upload.wikimedia.org/") && !/\.svg/i.test(s) ? s : null; });
+      return titles.map(t => { const s = String(src[follow(t)] ?? "").split("?")[0]; return /^https:\/\/(thumb|upload)\.wikimedia\.org\//.test(s) && !/\.svg/i.test(s) ? s : null; });
     };
     const en = await ask("en", EN), pics = {}, miss = [];
     ORES.forEach((o, i) => { pics[o[0]] = en[i]; if (!en[i]) miss.push(o[0]); });
     if (miss.length) { try { const ja = await ask("ja", miss.map(titleOf)); miss.forEach((n, i) => { pics[n] = ja[i]; }); } catch (e) { } }
-    ctx.state.pics = pics; ctx.state.picsAt = ctx.now;
+    ctx.state.photos = pics; ctx.state.photosAt = ctx.now;
   },
   actions: { next(ctx) { ctx.state.skip = (ctx.state.skip + 1) % ORES.length; } },
   timeline(ctx) { return midnights(ctx.now); },
@@ -105,7 +105,7 @@ widget = {
     const day = dayOf(ctx.now, ctx.timeZone), o = ORES[(((day + ctx.state.skip) % ORES.length) + ORES.length) % ORES.length];
     const [name, origin, hard, hv, color, cname, note] = o;
     const low = f === "wide" && H < 160, middle = { verticalAlignment: Alignment.CenterVertically };
-    const url = ctx.state.pics?.[name] ?? null;
+    const url = ctx.state.photos?.[name] ?? null;
     const photo = s => Box(M.size(s).clip(RoundedCornerShape(12)).clickable(openUrl(pageOf(name))).semantics({ contentDescription: name + "の写真" }), { contentAlignment: Alignment.Center },
       url ? Image(url, M.size(s), { contentScale: ContentScale.Crop }) : gem(color, s));
     const shuffle = (s = 40) => disc("shuffle", "別の石", action("next"), K.accent, K.onAccent, M, s);
