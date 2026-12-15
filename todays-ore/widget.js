@@ -21,6 +21,8 @@ const clean = o => {
   const hv = Math.max(1, Math.min(10, Math.floor(Number(o.mohs)) || 1)), color = /^#[0-9A-Fa-f]{6}$/.test(o.color ?? "") ? o.color : "#C8B8A0";
   return [name, origin, hard, hv, color, cname, note, str(o.en, 60), str(o.aka, 12), str(o.ja, 30), null];
 };
+// A photo address from Wikipedia: only its own image hosts, never a drawing (SVG).
+const safe = s => { s = String(s ?? "").split("?")[0]; return /^https:\/\/(upload|thumb)\.wikimedia\.org\/[^\s"'<>]+$/.test(s) && !/\.svg/i.test(s) ? s : null; };
 const pageOf = o => "https://ja.wikipedia.org/wiki/" + encodeURIComponent(o[9] ?? o[0]);
 
 // from start.js, as they are
@@ -58,7 +60,7 @@ const gem = (c, s) => Canvas(M.size(s), { viewport: [40, 40] }, d => {
 });
 
 widget = {
-  initialState: { skip: 0, skipDay: 0, win: null }, refreshMinutes: 720, leftOut: { small: ["next"] },
+  initialState: { skip: 0, skipDay: 0, win: null }, refreshMinutes: 360, leftOut: { small: ["next"] },
   async load(ctx) {
     const r = await fetch(LIST);
     if (!r.ok) throw new Error("status " + r.status);
@@ -68,6 +70,7 @@ widget = {
     if (!ores.length) throw new Error("empty");
     // Only the ores of the coming days go onto the phone, each with its photo.
     const from = dayOf(ctx.now, ctx.timeZone), items = Array.from({ length: WIN }, (_, i) => [...ores[pick(from + i, ores.length)]]);
+    // A few titles a request, so that each address stays short; one that fails leaves the others.
     const ask = async (lang, titles) => {
       const res = await fetch(API(lang) + encodeURIComponent(titles.join("|")));
       if (!res.ok) throw new Error("status " + res.status);
@@ -75,15 +78,22 @@ widget = {
       if (!Array.isArray(q?.pages)) throw new Error("shape");
       const follow = t => { for (const list of [q.normalized ?? [], q.redirects ?? []]) for (const n of list) if (n.from === t) t = n.to; return t; };
       const src = {}; for (const p of q.pages) src[p.title] = p.thumbnail?.source ?? null;
-      return titles.map(t => { const s = String(src[follow(t)] ?? "").split("?")[0]; return /^https:\/\/upload\.wikimedia\.org\/[^\s"'<>]+\.(jpe?g|png)$/i.test(s) ? s : null; });
+      return titles.map(t => safe(src[follow(t)]));
     };
-    try {
-      const withEn = items.filter(o => o[7]), en = withEn.length ? await ask("en", [...new Set(withEn.map(o => o[7]))]) : [], got = {};
-      [...new Set(withEn.map(o => o[7]))].forEach((t, i) => { got[t] = en[i]; });
-      items.forEach(o => { o[10] = o[7] ? got[o[7]] ?? null : null; });
-      const miss = [...new Set(items.filter(o => !o[10]).map(o => o[9] ?? o[0]))];
-      if (miss.length) { const ja = await ask("ja", miss), byJa = {}; miss.forEach((t, i) => { byJa[t] = ja[i]; }); items.forEach(o => { o[10] = o[10] ?? byJa[o[9] ?? o[0]] ?? null; }); }
-    } catch (e) { }
+    const fill = async (lang, key) => {
+      const titles = [...new Set(items.filter(o => !o[10] && key(o)).map(key))];
+      for (let i = 0; i < titles.length; i += 8) {
+        const part = titles.slice(i, i + 8);
+        try { const found = await ask(lang, part); items.forEach(o => { const k = part.indexOf(key(o)); if (!o[10] && k >= 0 && found[k]) o[10] = found[k]; }); } catch (e) { }
+      }
+    };
+    await fill("en", o => o[7]);
+    await fill("ja", o => o[9] ?? o[0]);
+    // Last, the page summary of the ores of the next days that still have none.
+    for (const o of items.slice(0, 6)) {
+      if (o[10] || !o[7]) continue;
+      try { const res = await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(o[7].replace(/ /g, "_"))); if (res.ok) o[10] = safe((await res.json())?.thumbnail?.source); } catch (e) { }
+    }
     ctx.state.win = { from, count: ores.length, items };
   },
   actions: { next(ctx) {
