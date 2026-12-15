@@ -6,7 +6,9 @@ const K = { ground: P("#6E5442", "#47352A"), ink: P("#FFFFFF", "#FFFFFF"), soft:
   accent: P("#F2B35E", "#F2B35E"), onAccent: P("#2E2118", "#2E2118"), track: P("#9A7C62", "#705A47") };
 const ICON = "https://raw.githubusercontent.com/nagiurrrr/warawa-widgets/main/icon.png";
 const LIST = "https://raw.githubusercontent.com/nagiurrrr/warawa-widgets/main/todays-ore/ores.json";
-const API = lang => "https://" + lang + ".wikipedia.org/w/api.php?action=query&prop=pageimages&pithumbsize=330&format=json&formatversion=2&redirects=1&titles=";
+// Photos are fetched ahead of time by the repository's own GitHub Action (todays-ore/tools/fill-photos.mjs)
+// and kept beside the list, so the phone asks Wikipedia nothing: it loads them from the same place as the icon.
+const PHOTOS = "https://raw.githubusercontent.com/nagiurrrr/warawa-widgets/main/todays-ore/photos/";
 // The days ahead kept on the phone, and the most taps of 別の石 in a day.
 const WIN = 32, MAXSKIP = 28;
 // Shown until the list has come once.
@@ -21,23 +23,9 @@ const clean = o => {
   const name = str(o.name, 16), origin = str(o.origin, 14), hard = str(o.hardness, 10), cname = str(o.colorName, 8), note = str(o.note, 16);
   if (!name || !origin || !hard || !cname || !note) return null;
   const hv = Math.max(1, Math.min(10, Math.floor(Number(o.mohs)) || 1)), color = /^#[0-9A-Fa-f]{6}$/.test(o.color ?? "") ? o.color : "#C8B8A0";
-  return [name, origin, hard, hv, color, cname, note, str(o.en, 60), str(o.aka, 12), str(o.ja, 30), null];
-};
-// A photo address from Wikipedia: only its own image hosts, never a drawing (SVG).
-// Wikipedia now hands out thumb.wikimedia.org; the same file is on upload.wikimedia.org, the host that phones load well.
-const safe = s => { s = String(s ?? "").split("?")[0].replace(/^https:\/\/thumb\.wikimedia\.org\//, "https://upload.wikimedia.org/"); return /^https:\/\/(upload|thumb)\.wikimedia\.org\/[^\s"'<>]+$/.test(s) && !/\.svg/i.test(s) ? s : null; };
-// One ore's photo, one short request at a time: its English page, its Japanese page, then the English summary. false: none found.
-const one = async (lang, title) => {
-  const res = await fetch(API(lang) + encodeURIComponent(title));
-  if (!res.ok) return null;
-  const p = (await res.json())?.query?.pages?.[0];
-  return safe(p?.thumbnail?.source);
-};
-const photoOf = async o => {
-  const tries = [() => o[7] && one("en", o[7]), () => one("ja", o[9] ?? o[0]),
-    async () => { if (!o[7]) return null; const res = await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(o[7].replace(/ /g, "_"))); return res.ok ? safe((await res.json())?.thumbnail?.source) : null; }];
-  for (const t of tries) { try { const u = await t(); if (u) return u; } catch (e) { } }
-  return false;
+  // The photo: only a plain file name in photos/, never an address of its own. No photo: the cut stone in its color.
+  const photo = typeof o.photo === "string" && /^[a-z0-9-]{1,60}\.(jpg|png)$/.test(o.photo) ? PHOTOS + o.photo : null;
+  return [name, origin, hard, hv, color, cname, note, str(o.en, 60), str(o.aka, 12), str(o.ja, 30), photo];
 };
 const pageOf = o => "https://ja.wikipedia.org/wiki/" + encodeURIComponent(o[9] ?? o[0]);
 
@@ -84,21 +72,13 @@ widget = {
     if (!Array.isArray(all)) throw new Error("shape");
     const ores = all.slice(0, 2000).map(clean).filter(Boolean);
     if (!ores.length) throw new Error("empty");
-    // Only the ores of the coming days go onto the phone; a photo comes only for the ore on show and tomorrow's:
-    // Wikimedia refuses many new pictures at once.
+    // Only the ores of the coming days go onto the phone, each with its photo address from the list; nothing is kept from before.
     const from = dayOf(ctx.now, ctx.timeZone), items = Array.from({ length: WIN }, (_, i) => [...ores[pick(from + i, ores.length)]]);
-    const old = ctx.state.win, now = ctx.state.skipDay === from ? ctx.state.skip : 0;
-    // Keep the photos already found for the same ore.
-    for (const o of items) { const was = old?.items?.find(p => p[0] === o[0] && p[10] != null); if (was) o[10] = was[10]; }
-    for (const i of [...new Set([now, 0, 1])]) if (items[i] && items[i][10] == null) items[i][10] = await photoOf(items[i]);
     ctx.state.win = { from, count: ores.length, items };
   },
-  actions: { async next(ctx) {
-    const today = dayOf(ctx.now, ctx.timeZone), win = ctx.state.win;
+  actions: { next(ctx) {
+    const today = dayOf(ctx.now, ctx.timeZone);
     ctx.state.skip = ctx.state.skipDay === today ? (ctx.state.skip + 1) % MAXSKIP : 1; ctx.state.skipDay = today;
-    // The photo of the new ore alone, fetched now.
-    const o = win?.items?.[today + ctx.state.skip - win.from];
-    if (o && o[10] == null) o[10] = await photoOf(o);
   } },
   timeline(ctx) { return midnights(ctx.now); },
   render(ctx) {
@@ -124,7 +104,7 @@ widget = {
     const list = (m, room, pitch) => { const k = Math.min(ROWS.length, fits(room, pitch, ctx)); return LazyColumn(m, items(ROWS, { key: r => r[0] }, r => Box(M.fillMaxWidth().fillParentMaxHeight(1 / k), { contentAlignment: Alignment.CenterStart }, line(r)))); };
 
     if (low) return Surface({ color: K.ground, contentColor: K.ink }, Row(M.fillMaxSize().padding({ horizontal: E }), { ...middle, horizontalArrangement: Arrangement.spacedBy(12) },
-      fox(44), W >= 330 ? photo(48) : null, Column(M.weight(1), { verticalArrangement: Arrangement.spacedBy(2) }, heroLine(W - 2 * E - (W >= 330 ? 180 : 120)), say(origin + "・硬度" + hard, 13, Normal, K.soft, M, { maxLines: 2 })), shuffle()));
+      fox(44), W >= 330 ? photo(48) : null, Column(M.weight(1), { verticalArrangement: Arrangement.spacedBy(2) }, heroLine(W - 2 * E - (W >= 330 ? 180 : 120)), say(origin, 13, Normal, K.soft, M), say("硬度 " + hard, 13, Normal, K.soft, M)), shuffle()));
 
     if (f === "small") {
       // The photo gives way to a long name.
