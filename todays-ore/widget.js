@@ -1,9 +1,9 @@
 // 今日の鉱石: 毎日ひとつ、名前・産地・硬度・色・ひとことと写真を標本ラベルのように。わらわの印つき。
 // The list of ores lives in the person's own repository, todays-ore/ores.json, so it can grow without a new widget.
 const M = Modifier, P = ColorProvider, { Normal, Medium, SemiBold, Bold } = FontWeight;
-// Walnut and amber, to sit with the wooden shelf and warm wall of the person's wallpaper.
-const K = { ground: P("#6E5442", "#47352A"), ink: P("#FFFFFF", "#FFFFFF"), soft: P("#F4E9DA", "#E6D7C3"), muted: P("#EADCC9", "#D4C3AD"), box: P("#86694F", "#5E4838"), line: P("#BBA088", "#9E846C"),
-  accent: P("#F2B35E", "#F2B35E"), onAccent: P("#2E2118", "#2E2118"), track: P("#9A7C62", "#705A47") };
+// Walnut and amber, to sit with the wooden shelf and warm wall of the person's wallpaper. Dark mode stays close to the day's walnut.
+const K = { ground: P("#6E5442", "#644B3B"), ink: P("#FFFFFF", "#FFFFFF"), soft: P("#F4E9DA", "#EDE0CE"), muted: P("#EADCC9", "#DCCBB5"), box: P("#86694F", "#7C604A"), line: P("#BBA088", "#A88D75"),
+  accent: P("#F2B35E", "#F2B35E"), onAccent: P("#2E2118", "#2E2118"), track: P("#9A7C62", "#8C705A") };
 const ICON = "https://raw.githubusercontent.com/nagiurrrr/warawa-widgets/main/icon.png";
 const LIST = "https://raw.githubusercontent.com/nagiurrrr/warawa-widgets/main/todays-ore/ores.json";
 // Photos are fetched ahead of time by the repository's own GitHub Action (todays-ore/tools/fill-photos.mjs)
@@ -87,14 +87,14 @@ widget = {
     const at = win ? day + skip - win.from : -1, o = win?.items?.[at] ?? FIRST;
     const [name, origin, hard, hv, color, cname, note, , aka, , url] = o;
     const low = f === "wide" && H < 160, middle = { verticalAlignment: Alignment.CenterVertically };
-    // The other name, only where its line fits whole.
-    const hasSub = (room, minH) => !!aka && H >= minH * fs && (aka.length + 2) * 13 * fs * 1.15 <= room;
-    const sub = (room, minH) => hasSub(room, minH) ? say("（" + aka + "）", 13, Normal, K.soft, M) : null;
+    // The other name, only where its line fits whole: it may step down to 10 sp to fit.
+    const hasSub = (room, minH) => !!aka && H >= minH * fs && (aka.length + 2) * 10 * fs * 1.05 <= room;
+    const sub = (room, minH) => hasSub(room, minH) ? say("（" + aka + "）", 13, Normal, K.soft, M, { autoSize: TextAutoSize.StepBased({ minFontSize: 10, maxFontSize: 13 }) }) : null;
     const photo = s => Box(M.size(s).clip(RoundedCornerShape(12)).clickable(openUrl(pageOf(o))).semantics({ contentDescription: name + "の写真" }), { contentAlignment: Alignment.Center },
       url ? Image(url, M.size(s), { contentScale: ContentScale.Crop }) : gem(color, s));
     const shuffle = (s = 40) => disc("shuffle", "別の石", action("next"), K.accent, K.onAccent, M, s);
     const lab = room => { const t = room >= 80 * fs ? "今日の鉱石" : "今日の石"; return room >= t.length * 15 * fs * 1.05 ? say(t, 15, Normal, K.soft, M.weight(1)) : Spacer(M.weight(1)); };
-    const heroLine = room => { const s = [34, 28, 20, 17, 15].find(s => wOf(name) * s <= room * 0.85 / fs) ?? 13; return say(name, s, Bold, K.ink, M, { autoSize: TextAutoSize.StepBased({ minFontSize: 10, maxFontSize: s }) }); };
+    const heroLine = (room, k = 0.85) => { const s = [34, 28, 20, 17, 15].find(s => wOf(name) * s <= room * k / fs) ?? 13; return say(name, s, Bold, K.ink, M, { autoSize: TextAutoSize.StepBased({ minFontSize: 10, maxFontSize: s }) }); };
     const hardLine = lw => { const t = "硬度 " + hard + "・" + cname; return t.length * 15 * fs <= lw * 0.9 ? t : "硬度 " + hard; };
     const root = (...parts) => Surface({ color: K.ground, contentColor: K.ink }, Column(M.fillMaxSize().padding(E), parts));
     const ROWS = [["硬度", hard, true], ["産地", origin, false], ["色", cname, false], ["メモ", note, false]];
@@ -115,14 +115,16 @@ widget = {
         Spacer(M.height(4)), list(M.weight(1), H - 2 * E - fx - 8 - heroH, 54));
     }
     if (f === "wide") {
-      // The photo fills the right half, the note on a dark strip at its foot.
-      const lw = (W - 2 * E - 12) / 2;
+      // The label column takes the larger share, so the name can be large; the photo fills the rest, the note on a dark strip at its foot.
+      const lw = (W - 2 * E - 12) * 1.35 / 2.35, pw = (W - 2 * E - 12) / 2.35 - 24;
+      // The note on one line, a little smaller if need be. In the narrowest cell, where it would break inside a word, it gives way to the photo.
+      const noteText = note.length * 10 * fs * 1.05 <= pw ? say(note, 13, Normal, Color.White, M, { autoSize: TextAutoSize.StepBased({ minFontSize: 10, maxFontSize: 13 }) }) : null;
       const panel = Box(M.weight(1).fillMaxHeight().clip(RoundedCornerShape(16)).background(K.box).clickable(openUrl(pageOf(o))).semantics({ contentDescription: name + "の写真、" + note }), { contentAlignment: Alignment.BottomStart },
         url ? Image(url, M.fillMaxSize(), { contentScale: ContentScale.Crop }) : Box(M.fillMaxSize().padding({ top: 10 }), { contentAlignment: Alignment.TopCenter }, gem(color, 36)),
-        Box(M.fillMaxWidth().background(Color(0xB0241910)).padding({ horizontal: 12, vertical: 8 }), say(note, 13, Normal, Color.White, M, { maxLines: 3 })));
+        noteText ? Box(M.fillMaxWidth().background(Color(0xB0241910)).padding({ horizontal: 12, vertical: 8 }), noteText) : null);
       return root(Row(M.fillMaxSize(), { horizontalArrangement: Arrangement.spacedBy(12) },
-        Column(M.weight(1).fillMaxHeight(), Row(M.fillMaxWidth(), { ...middle, horizontalArrangement: Arrangement.spacedBy(8) }, fox(H >= 190 * fs ? 42 : 32), lab(lw - (H >= 190 * fs ? 94 : 84)), shuffle(36)), Spacer(M.height(6)),
-          heroLine(lw), sub(lw, 190), Spacer(M.weight(1)), H >= 190 * fs ? [say(origin, origin.length * 15 * fs <= lw * 0.95 ? 15 : 13, Normal, K.soft, M, { maxLines: 2 }), Spacer(M.height(4)),
+        Column(M.weight(1.35).fillMaxHeight(), Row(M.fillMaxWidth(), { ...middle, horizontalArrangement: Arrangement.spacedBy(8) }, fox(H >= 190 * fs ? 42 : 32), lab(lw - (H >= 190 * fs ? 94 : 84)), shuffle(36)), Spacer(M.height(6)),
+          heroLine(lw, 0.95), sub(lw, 170), Spacer(M.weight(1)), H >= 190 * fs ? [say(origin, origin.length * 15 * fs <= lw * 0.95 ? 15 : 13, Normal, K.soft, M, { maxLines: 2 }), Spacer(M.height(4)),
           say(hardLine(lw), 15, SemiBold, K.ink, M, { maxLines: 2 })] : [origin.length * 13 * fs <= lw * 0.9 ? say(origin, 13, Normal, K.soft) : null, say("硬度" + hard, 13, Normal, K.soft)]),
         panel));
     }
