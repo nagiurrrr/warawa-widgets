@@ -23,6 +23,19 @@ const clean = o => {
 };
 // A photo address from Wikipedia: only its own image hosts, never a drawing (SVG).
 const safe = s => { s = String(s ?? "").split("?")[0]; return /^https:\/\/(upload|thumb)\.wikimedia\.org\/[^\s"'<>]+$/.test(s) && !/\.svg/i.test(s) ? s : null; };
+// One ore's photo, one short request at a time: its English page, its Japanese page, then the English summary. false: none found.
+const one = async (lang, title) => {
+  const res = await fetch(API(lang) + encodeURIComponent(title));
+  if (!res.ok) return null;
+  const p = (await res.json())?.query?.pages?.[0];
+  return safe(p?.thumbnail?.source);
+};
+const photoOf = async o => {
+  const tries = [() => o[7] && one("en", o[7]), () => one("ja", o[9] ?? o[0]),
+    async () => { if (!o[7]) return null; const res = await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(o[7].replace(/ /g, "_"))); return res.ok ? safe((await res.json())?.thumbnail?.source) : null; }];
+  for (const t of tries) { try { const u = await t(); if (u) return u; } catch (e) { } }
+  return false;
+};
 const pageOf = o => "https://ja.wikipedia.org/wiki/" + encodeURIComponent(o[9] ?? o[0]);
 
 // from start.js, as they are
@@ -68,37 +81,20 @@ widget = {
     if (!Array.isArray(all)) throw new Error("shape");
     const ores = all.slice(0, 2000).map(clean).filter(Boolean);
     if (!ores.length) throw new Error("empty");
-    // Only the ores of the coming days go onto the phone, each with its photo.
+    // Only the ores of the coming days go onto the phone; a photo comes only for the ore on show and the next 3 days.
     const from = dayOf(ctx.now, ctx.timeZone), items = Array.from({ length: WIN }, (_, i) => [...ores[pick(from + i, ores.length)]]);
-    // A few titles a request, so that each address stays short; one that fails leaves the others.
-    const ask = async (lang, titles) => {
-      const res = await fetch(API(lang) + encodeURIComponent(titles.join("|")));
-      if (!res.ok) throw new Error("status " + res.status);
-      const q = (await res.json())?.query;
-      if (!Array.isArray(q?.pages)) throw new Error("shape");
-      const follow = t => { for (const list of [q.normalized ?? [], q.redirects ?? []]) for (const n of list) if (n.from === t) t = n.to; return t; };
-      const src = {}; for (const p of q.pages) src[p.title] = p.thumbnail?.source ?? null;
-      return titles.map(t => safe(src[follow(t)]));
-    };
-    const fill = async (lang, key) => {
-      const titles = [...new Set(items.filter(o => !o[10] && key(o)).map(key))];
-      for (let i = 0; i < titles.length; i += 8) {
-        const part = titles.slice(i, i + 8);
-        try { const found = await ask(lang, part); items.forEach(o => { const k = part.indexOf(key(o)); if (!o[10] && k >= 0 && found[k]) o[10] = found[k]; }); } catch (e) { }
-      }
-    };
-    await fill("en", o => o[7]);
-    await fill("ja", o => o[9] ?? o[0]);
-    // Last, the page summary of the ores of the next days that still have none.
-    for (const o of items.slice(0, 6)) {
-      if (o[10] || !o[7]) continue;
-      try { const res = await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(o[7].replace(/ /g, "_"))); if (res.ok) o[10] = safe((await res.json())?.thumbnail?.source); } catch (e) { }
-    }
+    const old = ctx.state.win, now = ctx.state.skipDay === from ? ctx.state.skip : 0;
+    // Keep the photos already found for the same ore.
+    for (const o of items) { const was = old?.items?.find(p => p[0] === o[0] && p[10] != null); if (was) o[10] = was[10]; }
+    for (const i of [...new Set([now, 0, 1, 2, 3])]) if (items[i] && items[i][10] == null) items[i][10] = await photoOf(items[i]);
     ctx.state.win = { from, count: ores.length, items };
   },
-  actions: { next(ctx) {
-    const today = dayOf(ctx.now, ctx.timeZone);
+  actions: { async next(ctx) {
+    const today = dayOf(ctx.now, ctx.timeZone), win = ctx.state.win;
     ctx.state.skip = ctx.state.skipDay === today ? (ctx.state.skip + 1) % MAXSKIP : 1; ctx.state.skipDay = today;
+    // The photo of the new ore alone, fetched now.
+    const o = win?.items?.[today + ctx.state.skip - win.from];
+    if (o && o[10] == null) o[10] = await photoOf(o);
   } },
   timeline(ctx) { return midnights(ctx.now); },
   render(ctx) {
