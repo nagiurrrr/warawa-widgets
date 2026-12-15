@@ -10,13 +10,15 @@ const API = lang => "https://" + lang + ".wikipedia.org/w/api.php?action=query&p
 // The days ahead kept on the phone, and the most taps of 別の石 in a day.
 const WIN = 32, MAXSKIP = 28;
 // Shown until the list has come once.
-const FIRST = ["水晶", "ブラジル", "7", 7, "#E6EEF6", "無色", "六角柱の形に育つ石英", "Quartz", "クォーツ", null, null];
+const FIRST = ["Quartz", "ブラジル", "7", 7, "#E6EEF6", "無色", "六角柱の形に育つ石英", "Quartz", "水晶", "水晶", null];
+// The width of a text in ems: Latin letters are narrower than Japanese ones.
+const wOf = s => [...s].reduce((a, c) => a + (c.charCodeAt(0) < 0x2000 ? 0.62 : 1), 0);
 
 // The list is data: keep only plain, short text and safe values.
 const str = (v, max) => typeof v === "string" && v.trim() && v.trim().length <= max && !/[\u0000-\u001F<>]/.test(v) ? v.trim() : null;
 const clean = o => {
   if (!o || typeof o !== "object") return null;
-  const name = str(o.name, 12), origin = str(o.origin, 14), hard = str(o.hardness, 10), cname = str(o.colorName, 8), note = str(o.note, 16);
+  const name = str(o.name, 16), origin = str(o.origin, 14), hard = str(o.hardness, 10), cname = str(o.colorName, 8), note = str(o.note, 16);
   if (!name || !origin || !hard || !cname || !note) return null;
   const hv = Math.max(1, Math.min(10, Math.floor(Number(o.mohs)) || 1)), color = /^#[0-9A-Fa-f]{6}$/.test(o.color ?? "") ? o.color : "#C8B8A0";
   return [name, origin, hard, hv, color, cname, note, str(o.en, 60), str(o.aka, 12), str(o.ja, 30), null];
@@ -110,7 +112,7 @@ widget = {
       url ? Image(url, M.size(s), { contentScale: ContentScale.Crop }) : gem(color, s));
     const shuffle = (s = 40) => disc("shuffle", "別の石", action("next"), K.accent, K.onAccent, M, s);
     const lab = room => { const t = room >= 80 * fs ? "今日の鉱石" : "今日の石"; return room >= t.length * 15 * fs * 1.05 ? say(t, 15, Normal, K.soft, M.weight(1)) : Spacer(M.weight(1)); };
-    const heroLine = room => { const s = [34, 28, 20, 17, 15].find(s => name.length * s <= room * 0.85 / fs) ?? 13; return say(name, s, Bold, K.ink, M, { autoSize: TextAutoSize.StepBased({ minFontSize: 10, maxFontSize: s }) }); };
+    const heroLine = room => { const s = [34, 28, 20, 17, 15].find(s => wOf(name) * s <= room * 0.85 / fs) ?? 13; return say(name, s, Bold, K.ink, M, { autoSize: TextAutoSize.StepBased({ minFontSize: 10, maxFontSize: s }) }); };
     const hardLine = lw => { const t = "硬度 " + hard + "・" + cname; return t.length * 15 * fs <= lw * 0.9 ? t : "硬度 " + hard; };
     const root = (...parts) => Surface({ color: K.ground, contentColor: K.ink }, Column(M.fillMaxSize().padding(E), parts));
     const ROWS = [["硬度", hard, true], ["産地", origin, false], ["色", cname, false], ["メモ", note, false]];
@@ -123,7 +125,8 @@ widget = {
       fox(44), W >= 330 ? photo(48) : null, Column(M.weight(1), { verticalArrangement: Arrangement.spacedBy(2) }, heroLine(W - 2 * E - (W >= 330 ? 180 : 120)), say(origin + "・硬度" + hard, 13, Normal, K.soft, M, { maxLines: 2 })), shuffle()));
 
     if (f === "small") {
-      const ps = W >= 150 ? 40 : 0, hs = [34, 28, 20, 17, 15].find(s => name.length * s <= (W - 2 * E - (ps ? ps + 8 : 0)) * 0.9 / fs) ?? 13, sw = W - 2 * E - (ps ? ps + 8 : 0), heroH = Math.max(hs * 1.25 * fs + (hasSub(sw, 190) ? 20 * fs : 0), ps);
+      // The photo gives way to a long name.
+      const ps = W >= 150 && wOf(name) * 15 * fs <= (W - 2 * E - 48) * 0.85 ? 40 : 0, hs = [34, 28, 20, 17, 15].find(s => wOf(name) * s <= (W - 2 * E - (ps ? ps + 8 : 0)) * 0.85 / fs) ?? 13, sw = W - 2 * E - (ps ? ps + 8 : 0), heroH = Math.max(hs * 1.25 * fs + (hasSub(sw, 190) ? 20 * fs : 0), ps);
       const fx = H >= 190 * fs ? 34 : 28;
       return root(Row(M.fillMaxWidth().height(fx + 4), { ...middle, horizontalArrangement: Arrangement.spacedBy(8) }, fox(fx), lab(W - 2 * E - fx - 8)), Spacer(M.height(4)),
         Row(M.fillMaxWidth(), { ...middle, horizontalArrangement: Arrangement.spacedBy(8) }, Column(M.weight(1), heroLine(sw), sub(sw, 190)), ps ? photo(ps) : null),
