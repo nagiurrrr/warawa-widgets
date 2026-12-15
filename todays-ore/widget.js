@@ -128,13 +128,16 @@ widget = {
         Spacer(M.height(4)), list(M.weight(1), H - 2 * E - 40 - heroH, 54));
     }
     if (f === "wide") {
-      const third = W >= 480, lw = (W - 2 * E - 12) / 2, ps = !third && lw >= 150 ? 44 : 0;
+      // The photo fills the right half, the note on a dark strip at its foot.
+      const lw = (W - 2 * E - 12) / 2;
+      const panel = Box(M.weight(1).fillMaxHeight().clip(RoundedCornerShape(16)).background(K.box).clickable(openUrl(pageOf(name))).semantics({ contentDescription: name + "の写真、" + note }), { contentAlignment: Alignment.BottomStart },
+        url ? Image(url, M.fillMaxSize(), { contentScale: ContentScale.Crop }) : Box(M.fillMaxSize().padding({ top: 10 }), { contentAlignment: Alignment.TopCenter }, gem(color, 36)),
+        Box(M.fillMaxWidth().background(Color(0xB0140F28)).padding({ horizontal: 12, vertical: 8 }), say(note, 13, Normal, Color.White, M, { maxLines: 3 })));
       return root(Row(M.fillMaxSize(), { horizontalArrangement: Arrangement.spacedBy(12) },
         Column(M.weight(1).fillMaxHeight(), Row(M.fillMaxWidth(), { ...middle, horizontalArrangement: Arrangement.spacedBy(8) }, fox(32), lab(lw - 84), shuffle(36)), Spacer(M.height(6)),
-          Row(M.fillMaxWidth(), { ...middle, horizontalArrangement: Arrangement.spacedBy(8) }, Box(M.weight(1), heroLine(lw - (ps ? ps + 8 : 0))), ps ? photo(ps) : null),
-          Spacer(M.weight(1)), say(origin, origin.length * 15 * fs <= lw * 0.95 ? 15 : 13, Normal, K.soft, M, { maxLines: 2 }), Spacer(M.height(4)), say("硬度 " + hard, 15, SemiBold, K.ink)),
-        well(K, M.weight(1).fillMaxHeight(), say(note, 13, Normal, K.ink, M, { maxLines: 6 }), Spacer(M.weight(1)), say("色 " + cname, 13, Normal, K.soft)),
-        third ? Box(M.weight(0.7).fillMaxHeight(), { contentAlignment: Alignment.Center }, photo(Math.min(H - 2 * E, 120))) : null));
+          heroLine(lw), Spacer(M.weight(1)), H >= 190 * fs ? [say(origin, origin.length * 15 * fs <= lw * 0.95 ? 15 : 13, Normal, K.soft, M, { maxLines: 2 }), Spacer(M.height(4)),
+          say("硬度 " + hard + (lw >= 160 * fs ? "・" + cname : ""), 15, SemiBold, K.ink, M, { maxLines: 2 })] : say(origin + "・硬度" + hard, 13, Normal, K.soft, M, { maxLines: 2 })),
+        panel));
     }
     const big = f === "large", gs = big && H >= 330 ? 56 : 0, high = big ? 44 : 40, banner = !big && H >= 380 * fs ? 72 : 0;
     const bannerBox = banner ? Box(M.fillMaxWidth().height(banner).clip(RoundedCornerShape(12)).background(K.box).clickable(openUrl(pageOf(name))).semantics({ contentDescription: name + "の写真" }), { contentAlignment: Alignment.Center },
