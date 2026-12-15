@@ -24,7 +24,8 @@ const clean = o => {
   return [name, origin, hard, hv, color, cname, note, str(o.en, 60), str(o.aka, 12), str(o.ja, 30), null];
 };
 // A photo address from Wikipedia: only its own image hosts, never a drawing (SVG).
-const safe = s => { s = String(s ?? "").split("?")[0]; return /^https:\/\/(upload|thumb)\.wikimedia\.org\/[^\s"'<>]+$/.test(s) && !/\.svg/i.test(s) ? s : null; };
+// Wikipedia now hands out thumb.wikimedia.org; the same file is on upload.wikimedia.org, the host that phones load well.
+const safe = s => { s = String(s ?? "").split("?")[0].replace(/^https:\/\/thumb\.wikimedia\.org\//, "https://upload.wikimedia.org/"); return /^https:\/\/(upload|thumb)\.wikimedia\.org\/[^\s"'<>]+$/.test(s) && !/\.svg/i.test(s) ? s : null; };
 // One ore's photo, one short request at a time: its English page, its Japanese page, then the English summary. false: none found.
 const one = async (lang, title) => {
   const res = await fetch(API(lang) + encodeURIComponent(title));
@@ -83,12 +84,13 @@ widget = {
     if (!Array.isArray(all)) throw new Error("shape");
     const ores = all.slice(0, 2000).map(clean).filter(Boolean);
     if (!ores.length) throw new Error("empty");
-    // Only the ores of the coming days go onto the phone; a photo comes only for the ore on show and the next 3 days.
+    // Only the ores of the coming days go onto the phone; a photo comes only for the ore on show and tomorrow's:
+    // Wikimedia refuses many new pictures at once.
     const from = dayOf(ctx.now, ctx.timeZone), items = Array.from({ length: WIN }, (_, i) => [...ores[pick(from + i, ores.length)]]);
     const old = ctx.state.win, now = ctx.state.skipDay === from ? ctx.state.skip : 0;
     // Keep the photos already found for the same ore.
     for (const o of items) { const was = old?.items?.find(p => p[0] === o[0] && p[10] != null); if (was) o[10] = was[10]; }
-    for (const i of [...new Set([now, 0, 1, 2, 3])]) if (items[i] && items[i][10] == null) items[i][10] = await photoOf(items[i]);
+    for (const i of [...new Set([now, 0, 1])]) if (items[i] && items[i][10] == null) items[i][10] = await photoOf(items[i]);
     ctx.state.win = { from, count: ores.length, items };
   },
   actions: { async next(ctx) {
