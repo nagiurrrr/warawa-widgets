@@ -18,6 +18,7 @@
 
 ### 今の仕組み
 
+- 仕様の全体は `todays-ore/SPEC.md`。仕様を変えたらそちらも直す。
 - 写真：`.github/workflows/fill-photos.yml` が `todays-ore/tools/fill-photos.mjs` を動かし、`todays-ore/photos/` に保存して ores.json の `"photo"` に書く（ores.json の push 時・週1回・手動）。
 - 出典：`todays-ore/photos/CREDITS.md`（Wikimedia Commons の作者とライセンス。写真を足すときも必ず残す）。
 - 取れなかった石：`todays-ore/photos/MISSING.md`。
