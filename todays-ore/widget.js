@@ -1,5 +1,7 @@
 // 今日の鉱石: 毎日ひとつ、名前・産地・硬度・色・ひとことと写真を標本ラベルのように。わらわの印つき。
 // The list of ores lives in the person's own repository, todays-ore/ores.json, so it can grow without a new widget.
+// How ores are chosen: each new ore (a new day at 5:00, or a tap of 別の石) is drawn at random from those not yet seen.
+// The names seen are kept on the phone; only when every ore has been seen does the round start again.
 const M = Modifier, P = ColorProvider, { Normal, Medium, SemiBold, Bold } = FontWeight;
 // Walnut and amber, to sit with the wooden shelf and warm wall of the person's wallpaper. Dark mode stays close to the day's walnut.
 const K = { ground: P("#6E5442", "#644B3B"), ink: P("#FFFFFF", "#FFFFFF"), soft: P("#F4E9DA", "#EDE0CE"), muted: P("#EADCC9", "#DCCBB5"), box: P("#86694F", "#7C604A"), line: P("#BBA088", "#A88D75"),
@@ -9,8 +11,10 @@ const LIST = "https://raw.githubusercontent.com/nagiurrrr/warawa-widgets/main/to
 // Photos are fetched ahead of time by the repository's own GitHub Action (todays-ore/tools/fill-photos.mjs)
 // and kept beside the list, so the phone asks Wikipedia nothing: it loads them from the same place as the icon.
 const PHOTOS = "https://raw.githubusercontent.com/nagiurrrr/warawa-widgets/main/todays-ore/photos/";
-// The days ahead kept on the phone, and the most taps of 別の石 in a day.
-const WIN = 32, MAXSKIP = 28;
+// Ores drawn ahead and kept on the phone, for the next days and taps; the most names remembered as seen.
+const QN = 8, SEEN_MAX = 1500;
+// The ore's day starts at 5 in the morning, not at midnight.
+const TURN = 5, SHIFT = TURN * 3600000;
 // Shown until the list has come once.
 const FIRST = ["Quartz", "ブラジル", "7", 7, "#E6EEF6", "無色", "六角柱の形に育つ石英", "Quartz", "水晶", "水晶", null];
 // The width of a text in ems: Latin letters are narrower than Japanese ones.
@@ -41,7 +45,10 @@ const dayOf = (when, zone) => {
   for (const { type, value } of formatOf("en-US", { timeZone: zone, year: "numeric", month: "numeric", day: "numeric" }).formatToParts(date)) p[type] = +value;
   return dayAt(p.year, p.month, p.day);
 };
-const midnights = (now, n = 3) => Array.from({ length: n }, (_, i) => { const d = new Date(now); return { at: new Date(d.getFullYear(), d.getMonth(), d.getDate() + i + 1).getTime() + 1000, state: {} }; });
+// The ore's day: before 5 in the morning it is still yesterday's ore.
+const oreDay = ctx => dayOf(ctx.now - SHIFT, ctx.timeZone);
+// The next few turns of the day, each at 5:00 (and a second).
+const turns = (now, n = 3) => { const d = new Date(now); return Array.from({ length: n + 1 }, (_, i) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + i, TURN, 0, 1).getTime()).filter(t => t > now).slice(0, n).map(at => ({ at, state: {} })); };
 const edge = ctx => (ctx.width < 150 || ctx.height < 130 ? 16 : 20);
 const say = (text, size, weight, color, m = M, more) => Text(String(text), m, { fontSize: size, fontWeight: weight, color, letterSpacing: 0, maxLines: 1, overflow: TextOverflow.Ellipsis, ...(more?.maxLines > 1 && size < 20 ? { lineHeight: size * 1.3 } : {}), ...more });
 const pill = (text, onClick, fill, ink, m = M, high = 40, icon, enabled = true) => Button(m.height(high), { onClick, enabled, shape: CircleShape, colors: ButtonDefaults.buttonColors({ containerColor: fill, contentColor: ink }), contentPadding: PaddingValues({ start: icon ? 12 : 14, end: icon ? 16 : 14 }) }, icon ? [Icon(icon, M.size(20), { bold: true }), Spacer(M.width(6))] : null, say(text, 15, FontWeight.SemiBold));
@@ -49,10 +56,51 @@ const disc = (icon, says, onClick, fill, ink, m = M, size = 40, enabled = true) 
 const tag = (K, text, width, lit = true, size = 15) => Box(M.width(width).heightIn({ min: size > 13 ? 36 : 30 }).background(lit ? K.accent : K.box, RoundedCornerShape(10)), { contentAlignment: Alignment.Center }, say(text, size, FontWeight.Bold, lit ? K.onAccent : K.ink));
 const fits = (room, pitch, ctx) => Math.max(1, Math.floor(room / (pitch * Math.min(ctx.fontScale, 1.2)) + (ctx.fontScale > 1 ? 0.15 : 0)));
 
-// A shuffled order for each run through all ores, the same all day: no ore twice in a run.
-const rand = seed => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-const orderOf = (run, n) => { const r = rand(run * 7919 + 17), a = Array.from({ length: n }, (_, i) => i); for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const pick = (k, n) => orderOf(Math.floor(k / n), n)[((k % n) + n) % n];
+// ---- Random draws, with no ore twice until all have been seen ----
+const seenNow = () => { const s = storage.get("seen", []); return Array.isArray(s) ? s.filter(n => typeof n === "string") : []; };
+const markSeen = names => { const s = seenNow(), have = new Set(s); for (const n of names) if (n && !have.has(n)) { s.push(n); have.add(n); } storage.set("seen", s.slice(-SEEN_MAX)); };
+const shuffled = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+async function fetchOres() {
+  const r = await fetch(LIST);
+  if (!r.ok) throw new Error("status " + r.status);
+  const all = (await r.json())?.ores;
+  if (!Array.isArray(all)) throw new Error("shape");
+  const ores = all.slice(0, 2000).map(clean).filter(Boolean);
+  if (!ores.length) throw new Error("empty");
+  return ores;
+}
+// The days that have passed since the ore was last set each take the next ore in line.
+const settle = ctx => {
+  const s = ctx.state, today = oreDay(ctx);
+  s.queue = Array.isArray(s.queue) ? s.queue : [];
+  if (!s.cur || s.curDay === today) return;
+  const gone = Math.max(1, today - s.curDay), took = s.queue.splice(0, Math.min(gone, s.queue.length));
+  if (took.length) { s.cur = took[took.length - 1]; markSeen(took.map(o => o[0])); }
+  s.curDay = today;
+};
+// Tops up the line with ores not seen yet, drawn at random; the newest data of each ore replaces the old.
+const refill = (ctx, ores) => {
+  const s = ctx.state, by = new Map(ores.map(o => [o[0], o]));
+  s.queue = s.queue.filter(o => by.has(o[0])).map(o => by.get(o[0]));
+  if (s.cur && by.has(s.cur[0])) s.cur = by.get(s.cur[0]);
+  const held = new Set([s.cur?.[0], ...s.queue.map(o => o[0])]);
+  let seen = new Set(seenNow()), fresh = ores.filter(o => !seen.has(o[0]) && !held.has(o[0]));
+  if (fresh.length < QN - s.queue.length) {
+    // All seen: a new round, which leaves out what is on show or in line now.
+    storage.set("seen", [...held].filter(Boolean)); seen = new Set();
+    fresh = fresh.concat(shuffled(ores.filter(o => !held.has(o[0]) && !fresh.includes(o))));
+  } else fresh = shuffled(fresh);
+  s.queue.push(...fresh.slice(0, QN - s.queue.length));
+  s.count = ores.length;
+};
+const draw = async (ctx, ores) => {
+  settle(ctx);
+  ores = ores ?? (ctx.state.queue.length ? null : await fetchOres());
+  if (!ctx.state.queue.length && ores) refill(ctx, ores);
+  const o = ctx.state.queue.shift();
+  if (!o) return;
+  ctx.state.cur = o; ctx.state.curDay = oreDay(ctx); markSeen([o[0]]);
+};
 
 // わらわの印: the person's own icon, as they gave it.
 const fox = s => Image(ICON, M.size(s).clip(CircleShape), { contentScale: ContentScale.Crop, contentDescription: "わらわの印" });
@@ -64,27 +112,24 @@ const gem = (c, s) => Canvas(M.size(s), { viewport: [40, 40] }, d => {
 });
 
 widget = {
-  initialState: { skip: 0, skipDay: 0, win: null }, refreshMinutes: 360, leftOut: { small: ["next"] },
+  initialState: { cur: null, curDay: null, queue: [], count: 0 }, refreshMinutes: 360, leftOut: { small: ["next"] },
   async load(ctx) {
-    const r = await fetch(LIST);
-    if (!r.ok) throw new Error("status " + r.status);
-    const all = (await r.json())?.ores;
-    if (!Array.isArray(all)) throw new Error("shape");
-    const ores = all.slice(0, 2000).map(clean).filter(Boolean);
-    if (!ores.length) throw new Error("empty");
-    // Only the ores of the coming days go onto the phone, each with its photo address from the list; nothing is kept from before.
-    const from = dayOf(ctx.now, ctx.timeZone), items = Array.from({ length: WIN }, (_, i) => [...ores[pick(from + i, ores.length)]]);
-    ctx.state.win = { from, count: ores.length, items };
+    const ores = await fetchOres();
+    settle(ctx);
+    if (!ctx.state.cur) await draw(ctx, ores);
+    refill(ctx, ores);
   },
-  actions: { next(ctx) {
-    const today = dayOf(ctx.now, ctx.timeZone);
-    ctx.state.skip = ctx.state.skipDay === today ? (ctx.state.skip + 1) % MAXSKIP : 1; ctx.state.skipDay = today;
+  actions: { async next(ctx) {
+    await draw(ctx);
+    // Keep the line full when the list can be had; the new ore shows either way.
+    if (ctx.state.queue.length < 3) { try { refill(ctx, await fetchOres()); } catch (e) {} }
   } },
-  timeline(ctx) { return midnights(ctx.now); },
+  timeline(ctx) { return turns(ctx.now); },
   render(ctx) {
     const W = ctx.width, H = ctx.height, f = ctx.size, E = edge(ctx), fs = ctx.fontScale;
-    const day = dayOf(ctx.now, ctx.timeZone), skip = ctx.state.skipDay === day ? ctx.state.skip : 0, win = ctx.state.win;
-    const at = win ? day + skip - win.from : -1, o = win?.items?.[at] ?? FIRST;
+    // Today's ore; on a new day before load() has run, the next one in line.
+    const day = oreDay(ctx), s = ctx.state, q = Array.isArray(s.queue) ? s.queue : [];
+    const o = !s.cur ? FIRST : s.curDay === day ? s.cur : q[Math.min(Math.max(1, day - s.curDay), q.length) - 1] ?? s.cur;
     const [name, origin, hard, hv, color, cname, note, , aka, , url] = o;
     const low = f === "wide" && H < 160, middle = { verticalAlignment: Alignment.CenterVertically };
     // The other name, only where its line fits whole: it may step down to 10 sp to fit.
