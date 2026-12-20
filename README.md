@@ -14,8 +14,7 @@
 
 各フォルダの `widget.js` / `widget.json` が Claude のウィジェット本体のコード。
 
-### 写真の仕組み（恒久対応）
+### 写真の仕組み
 
-以前はスマホのウィジェットが毎回 Wikipedia に写真を聞きに行っていたが、記事名の違い（例：Morganite → Morganite (gem)）、Wikimedia 側の仕様変更や回数制限、失敗の記憶し続けなどで何度も写真が出なくなった。
-今は GitHub Actions が前もって写真を取ってきてこのリポジトリに置き、ウィジェットは `photos/` から読むだけ（アイコンと同じ置き場）。
+GitHub Actions が前もって写真を取ってきてこのリポジトリに置き、ウィジェットは `photos/` から読むだけ（アイコンと同じ置き場）。スマホから Wikipedia には問い合わせない。
 石を足すときは ores.json に1行足して push するだけ。写真が違う・出ないときは、その石に `"photoTitle": "英語版Wikipediaの記事名"` を足して push すると取り直す。
