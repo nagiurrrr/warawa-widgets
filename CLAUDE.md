@@ -22,6 +22,4 @@
 - 写真：`.github/workflows/fill-photos.yml` が `todays-ore/tools/fill-photos.mjs` を動かし、`todays-ore/photos/` に保存して ores.json の `"photo"` に書く（ores.json の push 時・週1回・手動）。
 - 出典：`todays-ore/photos/CREDITS.md`（Wikimedia Commons の作者とライセンス。写真を足すときも必ず残す）。
 - 取れなかった石：`todays-ore/photos/MISSING.md`。
-- 石の選び方（2026年12月に作り直し）：日付から決まる順番は使わない。新しい石（朝5時の切り替え・「別の石」）は、まだ見ていない石から `Math.random` で引く。見た石の名前はスマホの `storage`（"seen"）に残し、全部見たら一巡としてリセット。次の数日分・数回分は `state.queue` に先に引いておき、load() 前に日付が変わっても次の石が出る。
-  - 以前の失敗：「別の石」が"明日以降の石"を前借りして見せていたので、翌日になると見たことのある石しか出なかった。表示する石を日付だけで決める設計に戻さないこと。
 - ウィジェット本体は Claude の artifact が正で、`todays-ore/widget.js` はその控え。直したら両方そろえる。
